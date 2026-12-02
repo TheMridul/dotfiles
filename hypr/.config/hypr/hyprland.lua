@@ -57,6 +57,12 @@ local BRAVE = { class = "^brave-origin$" }
 o.window(BRAVE, { tag = "-default-opacity" })
 o.window(BRAVE, { opacity = "1.0 1.0" })
 
+-- Zen draws its own translucent, blurred sidebar (zen.widget.linux.transparency),
+-- so keep the window itself opaque; web pages stay solid.
+local ZEN = { class = "^zen$" }
+o.window(ZEN, { tag = "-default-opacity" })
+o.window(ZEN, { opacity = "1.0 override 1.0 override 1.0 override", no_blur = false })
+
 
 -- Preserve Foot translucency when Hyprland enters fullscreen.
 local FROSTED_TERMINAL = { class = "^(foot|footclient)$" }
@@ -104,3 +110,7 @@ o.window(FROSTED_T3, {
   opacity = "0.80 override 0.80 override 0.80 override",
   no_blur = false,
 })
+
+-- Windscribe draws its own fixed-size frameless window; tiling stretches it
+-- and leaves the rest blank, so let it float at its own size.
+o.window({ class = "^Windscribe$" }, { float = true, center = true, border_size = 0 })

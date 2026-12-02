@@ -10,7 +10,7 @@ hl.env("GDK_SCALE", tostring(omarchy_gdk_scale))
 -- `hyprctl monitors`, which also lists 1920x1080@144 among its modes. Without
 -- this rule the panel only picks up a scale by accident, through the ""
 -- fallback below, and runs at the preferred mode instead of 144Hz.
-hl.monitor({ output = "eDP-2", mode = "1920x1080@144", position = "0x0", scale = 1.6, vrr = 1 })
+hl.monitor({ output = "eDP-2", mode = "1920x1080@144", position = "0x0", scale = 1.5, vrr = 1 })
 
 -- Fallback for any other/external monitor.
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy_monitor_scale })

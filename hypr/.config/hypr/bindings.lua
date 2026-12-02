@@ -55,6 +55,7 @@ o.bind("SUPER + SHIFT + E", "Email (Gmail)", { webapp = "https://mail.google.com
 
 o.bind("SUPER + SHIFT + V", "Fleet (VPS manager)", os.getenv("HOME") .. "/.local/bin/fleet")
 o.bind("SUPER + SHIFT + ALT + RETURN", "Browser (private)", { omarchy = "browser --private" })
+o.bind("SUPER + SHIFT + Z", "Zen Browser", { launch = "zen-browser", focus = "^(zen)$" })
 
 -- Read the selection aloud (piper-tts). Reads PRIMARY via wl-paste rather than
 -- faking Ctrl+C, so it works in native Wayland windows. Press again to stop.
@@ -78,11 +79,19 @@ for _, panel in ipairs({
   { "SUPER + CTRL + N", "Network", "omarchy.network" },
   { "SUPER + CTRL + P", "Power", "omarchy.power" },
   { "SUPER + CTRL + D", "Display", "omarchy.monitor" },
-  { "SUPER + CTRL + ALT + D", "Calendar", "omarchy.clock" },
 }) do
   hl.unbind(panel[1])
   o.bind(panel[1], panel[2], "omarchy-shell " .. panel[3] .. " toggle")
 end
 
+hl.unbind("SUPER + CTRL + ALT + D")
+o.bind("SUPER + CTRL + ALT + D", "Calendar", { launch = "gnome-calendar", focus = "^(org.gnome.Calendar)$" })
+
 -- Flip the bar between the Tide and classic layouts.
 o.bind("SUPER + ALT + B", "Toggle bar layout", "bar-profile toggle")
+
+-- Omarchy's own steps use 1.6; monitor-scale uses 1.5 in its place.
+hl.unbind("SUPER + SLASH")
+o.bind("SUPER + SLASH", "Monitor scaling up", os.getenv("HOME") .. "/.local/bin/monitor-scale up")
+hl.unbind("SUPER + ALT + SLASH")
+o.bind("SUPER + ALT + SLASH", "Monitor scaling down", os.getenv("HOME") .. "/.local/bin/monitor-scale down")

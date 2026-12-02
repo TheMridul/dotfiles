@@ -1,0 +1,12 @@
+#!/bin/bash
+# Step the focused monitor through Omarchy's scales, with 1.5 instead of 1.6.
+scales="1 1.25 1.5 2 3 4"
+[[ $1 == up || $1 == down ]] || { echo "usage: monitor-scale up|down" >&2; exit 1; }
+
+current=$(hyprctl monitors -j | jq -er '.[] | select(.focused) | .scale') || exit 1
+next=$(awk -v current="$current" -v direction="$1" -v list="$scales" 'BEGIN {
+  n = split(list, s, " ")
+  if (direction == "up") { for (i = 1; i <= n; i++) if (s[i] > current + 0.01) { print s[i]; exit } }
+  else { for (i = n; i >= 1; i--) if (s[i] < current - 0.01) { print s[i]; exit } }
+}')
+[[ -z $next ]] || exec omarchy-hyprland-monitor-scaling "$next"
