@@ -190,7 +190,7 @@ The script:
 It requires `jq`, is safe to re-run, and refuses to replace a file or symlink
 it did not create. Re-run it after adding or removing a skill.
 
-Use the `new-project`, `existing-project`, or `just-rules` skills to create the
+Use the `project-setup` skill to create the
 same `AGENTS.md` and `.agents/` layout in future repositories. No project-level
 `CLAUDE.md`, `.cursorrules`, or `.cursor/rules` is needed. The other skills in
 `agents/.agents/skills/` cover writing style, explanation, review, research,

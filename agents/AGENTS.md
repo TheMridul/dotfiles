@@ -20,9 +20,11 @@ Read in this order and stop once the task is covered.
 
 1. This file and the nearest project `AGENTS.md`. If the harness already put a
    file in context, do not read it again.
-2. `~/.agents/MACHINE.md`, a one-page machine card, before probing the system.
-3. A `MEMORY.md` index, then only the memories whose line matches the task.
-   Never read a whole memory directory.
+2. `~/.agents/MACHINE.md`, a one-page machine card, only for machine or system
+   tasks, before probing the system.
+3. `MEMORY.md`, only when past decisions or machine setup matter: search it for
+   the task's keywords, then open only the matching memories. Never read a whole
+   memory directory.
 4. A skill's `SKILL.md` only when the task needs that skill; its references only
    when the skill sends you there.
 

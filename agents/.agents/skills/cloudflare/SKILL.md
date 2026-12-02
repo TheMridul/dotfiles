@@ -12,8 +12,7 @@ server is connected, prefer its tools for docs lookups and API calls.
 
 The guides were written as standalone skills from Cloudflare's skills repository.
 Where one says `SKILL.md`, it means its own `GUIDE.md`, and "the X skill" means
-the X guide in this table. `web-perf` is the exception: it stays a separate
-top-level skill. Paths such as `references/` resolve from the guide's own folder.
+the X guide in this table. Paths such as `references/` resolve from the guide's own folder.
 
 | Guide | Use for |
 | --- | --- |

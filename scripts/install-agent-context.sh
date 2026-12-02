@@ -101,6 +101,16 @@ jq --arg hook '$HOME/.claude/hooks/load-agent-context.sh' '
   .includeCoAuthoredBy = false |
   .attribution = {"commit": "", "pr": ""} |
   .env.CLAUDE_CODE_ENABLE_CFC = "1" |
+  # Skills that cannot work or repeat a local one in Claude Code here.
+  # claude-collab is for Codex; its references stay readable by path.
+  .skillOverrides = ({"claude-collab": "user-invocable-only"}
+    + (["architect", "big-p", "blast-radius", "how", "no-comments",
+        "obsidian-notes", "tdd", "teach-me", "unslop", "visual-plan", "why",
+        "computer-use"]
+       | map({("anthropic-skills:" + .): "off"}) | add)
+    # Rarely used: list only the name, so the description costs no context.
+    + ("architect arena big-p collaborator-tone how mentor-mode no-comments obsidian-notes omarchy-app tdd visual-plan why cowork-plugin-management:cowork-plugin-customizer cowork-plugin-management:create-cowork-plugin dataviz artifact-design artifact-diagramming artifact-capabilities update-config keybindings-help code-review simplify fewer-permission-prompts claude-approvals schedule claude-api run plugin-authoring init security-review anthropic-skills:built-in-browser anthropic-skills:deep-research anthropic-skills:docs anthropic-skills:docx anthropic-skills:import-memory anthropic-skills:morning anthropic-skills:pdf anthropic-skills:pptx anthropic-skills:skill-creator anthropic-skills:theme-factory anthropic-skills:web-artifacts-builder anthropic-skills:xlsx project-setup" | split(" ") | map({(.): "name-only"}) | add)
+    + (.skillOverrides // {})) |
   .hooks //= {} |
   .hooks.SessionStart //= [] |
   .hooks.SubagentStart //= [] |

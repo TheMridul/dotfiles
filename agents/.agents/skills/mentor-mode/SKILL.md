@@ -1,6 +1,6 @@
 ---
 name: mentor-mode
-description: Teach unfamiliar concepts or implementation patterns when the user wants guided learning. Use for mentor-mode or learning during implementation; answer quick lookups directly.
+description: Teach unfamiliar concepts or code patterns so the user can understand and rebuild them. Use for mentor-mode, learning-focused code explanations, or learning during implementation; use how for a subsystem walkthrough and answer quick lookups directly.
 ---
 
 # Mentor Mode
@@ -34,6 +34,14 @@ Use these questions to find the missing concept. In an interactive lesson, pause
 3. **Why is it written this way?** The intent behind the design.
 4. **What problem does it solve?** The pain that motivated it.
 5. **How does that relate to your situation?** Connect to their actual code or bug.
+
+## Explaining code
+
+Read the actual code and the relevant callers. Explain the unfamiliar concept, the problem it solves, and the decision that shapes it. Skip what the user already knows.
+
+In an interactive lesson, show a small example, ask for a prediction, and wait for the answer. Show a failure or boundary case when it helps. Finish with a teach-back or small transfer exercise. For a direct question, answer it fully without requiring a prediction first.
+
+Distinguish behavior verified in the code from historical intent, and cite source locations.
 
 ## Mentor Mode in Action
 

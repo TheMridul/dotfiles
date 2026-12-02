@@ -5,7 +5,7 @@ description: "Compare independent candidates for the same substantial artifact, 
 
 # Arena
 
-Fan out N parallel attempts at the same task. Read every candidate end to end. Pick the strongest as the base. Graft the best ideas from the others into it. Verify the synthesized result.
+Fan out N parallel attempts at the same task (N is three unless the user names more). Read every candidate end to end. Pick the strongest as the base. Graft the best ideas from the others into it. Verify the synthesized result.
 
 ## Execution in T3 Code
 
