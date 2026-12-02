@@ -208,7 +208,7 @@ The desktop configuration was first copied from the live Omarchy setup on
   file associations, browser flags, user directories, and volume preferences.
 - `systemd` and `wireplumber`: custom user services and Bluetooth audio rules.
 - `apps`: selected settings for Fcitx5, imv, mpv, mise, micro, OpenCode, Herdr,
-  Sunshine, and OBS. Credentials and application runtime state are excluded.
+  and OBS. Credentials and application runtime state are excluded.
 - `omarchy`: the current shell and menu settings, active hooks, installed
   plugin sources, downloaded themes, and personal backgrounds. Sources are
   retained so local plugin edits survive removal or upstream changes.
@@ -228,14 +228,13 @@ Restore custom service activation separately when needed:
 
 ```fish
 systemctl --user enable slay50-battery.service
-systemctl --user enable sunshine.service
 systemctl --user enable --now agents-private-sync.timer
 systemctl --user enable --now aws-session.timer
 ```
 
 The `bin` package includes the installed `slay50-battery` executable required
 by its user service. The other Omarchy/PipeWire service activation links are
-managed by their packages and are not copied here. Browser profiles, API keys,
-Sunshine credentials and AI-agent private settings remain outside this public
+managed by their packages and are not copied here. Browser profiles, API keys
+and AI-agent private settings remain outside this public
 repository, and shared agent memories live in the private `~/.agents`
 repository.

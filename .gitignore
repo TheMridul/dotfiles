@@ -27,4 +27,3 @@ omarchy/.config/omarchy/**/*.log
 omarchy/.config/omarchy/**/*.sock
 omarchy/.config/omarchy/**/*.bak
 apps/**/credentials/
-apps/**/sunshine_state.json
