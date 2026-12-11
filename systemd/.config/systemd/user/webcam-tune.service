@@ -1,0 +1,11 @@
+[Unit]
+Description=Apply tuned settings to the built-in webcam
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/webcam-tune
+
+[Install]
+WantedBy=graphical-session.target

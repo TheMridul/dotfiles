@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Applies the tuned image settings to the built-in webcam.
+# The exposure region is given as a share of the frame, because the camera
+# reads it in pixels of whatever resolution it is set to.
+set -euo pipefail
+
+dev=$(ls /dev/v4l/by-id/*Integrated_Camera*-video-index0 2>/dev/null | head -n1 || true)
+if [ -z "$dev" ]; then
+    echo "webcam-tune: built-in camera not found" >&2
+    exit 0
+fi
+
+v4l2-ctl -d "$dev" -c contrast=38,sharpness=4,backlight_compensation=1,exposure_dynamic_framerate=1
+
+size=$(v4l2-ctl -d "$dev" --get-fmt-video | awk -F'[:/ ]+' '/Width\/Height/ {print $3, $4}')
+read -r w h <<< "$size"
+x=$(( w * 36 / 100 ))
+y=$(( h * 30 / 100 ))
+rw=$(( w * 28 / 100 ))
+rh=$(( h * 55 / 100 ))
+v4l2-ctl -d "$dev" -c "region_of_interest_rectangle=($x,$y)/${rw}x${rh}"
