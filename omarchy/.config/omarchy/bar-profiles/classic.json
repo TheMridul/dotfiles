@@ -1,4 +1,6 @@
 {
+  "background": "opaque",
+  "id": "omarchy.bar",
   "layout": {
     "center": [
       {
@@ -90,5 +92,5 @@
     ],
     "tray": []
   },
-  "background": "opaque"
+  "position": "top"
 }

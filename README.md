@@ -33,12 +33,14 @@ Omarchy theme at runtime.
 
 ## Tide bar
 
-The bar has two layouts, switched with `bar-profile` (in the `bin` package):
+The bar has two main layouts, switched with `bar-profile` (in the `bin` package):
 
 ```fish
 bar-profile list            # * marks the active one
-bar-profile toggle          # tide <-> classic, also Super+Alt+B
-bar-profile use classic
+bar-profile toggle          # tide <-> omarchy, also Super+Alt+B
+bar-profile use omarchy      # full Omarchy bar with personal plugins
+bar-profile use tide         # separate pills
+bar-profile save tide        # save current Tide edits
 bar-profile refresh-clones  # after an Omarchy update, see below
 ```
 
@@ -70,7 +72,12 @@ changes when they are not loaded.
 All colours come from the active Omarchy or Aether theme. The pieces are
 plugins under `omarchy/.config/omarchy/plugins/mridul.tide-*`, and the layouts
 live in `omarchy/.config/omarchy/bar-profiles/`. **Classic** is the earlier
-full layout.
+full layout, kept as an extra profile. **Omarchy** uses the standard full bar
+with the personal weather, AQI, F1, job, fleet, VPN and battery widgets.
+Switching saves edits to the outgoing profile. Profiles also save position
+and background; dock, idle and other shell settings stay independent.
+`bar-profile use stock` opens the unmodified packaged bar. Search the app
+launcher for "Switch bar profile" for mouse-driven switching.
 
 Tide hosts some stock widgets from clones (`mridul.network`, `mridul.audio`,
 `mridul.power`, `mridul.bluetooth`, `mridul.tailscale`, `mridul.agents`),

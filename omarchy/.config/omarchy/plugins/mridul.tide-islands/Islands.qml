@@ -143,7 +143,8 @@ BarWidget {
     return out
   }
 
-  function markDirty() { Qt.callLater(root.measure) }
+  property bool disposing: false
+  function markDirty() { if (!disposing) Qt.callLater(root.measure) }
 
   // Re-wire change signals to the current widgets and their slot and row.
   function rewire() {
@@ -170,6 +171,7 @@ BarWidget {
   }
 
   function measure() {
+    if (disposing) return
     var top = windowRoot()
     if (!top || root.vertical) return
     ensureCanvas(top)
@@ -244,6 +246,7 @@ BarWidget {
   onLayoutChanged: rewire()
   Component.onCompleted: applyOverride()
   Component.onDestruction: {
+    disposing = true
     restoreOverride()
     for (var i = 0; i < tracked.length; i++) {
       try { tracked[i].xChanged.disconnect(root.markDirty); tracked[i].widthChanged.disconnect(root.markDirty) } catch (e) {}

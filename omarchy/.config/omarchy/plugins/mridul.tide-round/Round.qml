@@ -10,16 +10,12 @@ Item {
   id: root
   visible: false
 
-  property var settings: ({})
-  readonly property int radius: {
-    var n = Number(settings && settings.radius)
-    return isFinite(n) && n >= 0 && settings && settings.radius !== undefined ? n : 10
-  }
+  readonly property int radius: 10
 
   function apply() { if (Style.cornerRadius !== root.radius) Style.cornerRadius = root.radius }
 
   Component.onCompleted: apply()
-  onRadiusChanged: apply()
+  Component.onDestruction: Style.cornerRadius = 0
 
   Connections {
     target: Style

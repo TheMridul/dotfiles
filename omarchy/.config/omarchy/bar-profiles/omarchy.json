@@ -1,0 +1,99 @@
+{
+  "background": "none",
+  "id": "omarchy.bar",
+  "layout": {
+    "center": [
+      {
+        "format": "ddd d MMM HH:mm",
+        "formatAlt": "d MMMM 'W'ww yyyy",
+        "id": "mridul.clock",
+        "verticalFormat": "HH\n—\nmm"
+      },
+      {
+        "id": "io.github.selenophilezh.aqi"
+      },
+      {
+        "id": "mridul.weather"
+      }
+    ],
+    "centerBegin": [
+      {
+        "id": "omarchy.indicators"
+      }
+    ],
+    "centerEnd": [
+      {
+        "id": "omarchy.system-update"
+      },
+      {
+        "id": "com.leafbox.f1"
+      }
+    ],
+    "left": [
+      {
+        "id": "omarchy.menu"
+      },
+      {
+        "id": "omarchy.workspaces"
+      }
+    ],
+    "right": [
+      {
+        "hidden": [
+          "chrome_status_icon_1",
+          "superwhisper"
+        ],
+        "id": "omarchy.tray",
+        "pinned": []
+      },
+      {
+        "id": "omarchy.agents"
+      },
+      {
+        "id": "omarchy.microphone"
+      },
+      {
+        "id": "omarchy.camera"
+      },
+      {
+        "id": "omarchy.keyboard-layout"
+      },
+      {
+        "id": "omarchy.mv7plus"
+      },
+      {
+        "id": "omarchy.audio"
+      },
+      {
+        "id": "omarchy.bluetooth"
+      },
+      {
+        "id": "omarchy.network"
+      },
+      {
+        "id": "mridul.monitor"
+      },
+      {
+        "id": "omarchy.power"
+      },
+      {
+        "id": "omarchy.media"
+      }
+    ],
+    "tray": [
+      {
+        "id": "io.github.mridul.slay50-battery"
+      },
+      {
+        "id": "mridul.iiitd-vpn"
+      },
+      {
+        "id": "io.github.themridul.deadbeat"
+      },
+      {
+        "id": "omarchy.tailscale"
+      }
+    ]
+  },
+  "position": "top"
+}

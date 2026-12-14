@@ -22,6 +22,16 @@ Panel {
   readonly property string hotspotUuid: "dcdcc9ab-3413-4bc7-8e3c-2885668e0744"
   property bool hotspotActive: false
   property bool hotspotReady: false
+  property var hotspotDetails: ({})
+  readonly property string hotspotSettingsCommand: Quickshell.env("HOME") + "/.local/share/omarchy-hotspot/hotspot-settings"
+  readonly property int hotspotGearHeaderIndex: headerActionCount - 2
+
+  function configureHotspot() {
+    if (!hotspotReady || hotspotAction.running) return
+    root.close()
+    Quickshell.execDetached(["omarchy-launch-tui", "--app-id=TUI.float",
+      "--title=" + hotspotStrings.t("configure"), hotspotSettingsCommand, "configure-existing", hotspotUuid])
+  }
   property string hotspotError: ""
   readonly property int hotspotHeaderIndex: headerActionCount - 1
 
@@ -39,11 +49,16 @@ Panel {
 
   Process {
     id: hotspotStatus
-    command: ["nmcli", "--wait", "5", "-g", "GENERAL.STATE", "connection", "show", "uuid", root.hotspotUuid]
+    command: [root.hotspotSettingsCommand, "existing-status", root.hotspotUuid]
     stdout: StdioCollector { id: hotspotState; waitForEnd: true }
     onExited: function(code, status) {
-      root.hotspotReady = code === 0 && status === 0
-      root.hotspotActive = root.hotspotReady && hotspotState.text.trim() === "activated"
+      try {
+        root.hotspotDetails = code === 0 && status === 0 ? JSON.parse(hotspotState.text) : ({})
+      } catch (_) {
+        root.hotspotDetails = ({})
+      }
+      root.hotspotReady = !!root.hotspotDetails.exists
+      root.hotspotActive = !!root.hotspotDetails.active
     }
   }
 
@@ -180,7 +195,7 @@ Panel {
   readonly property int qrHeaderIndex: canShareWifi ? 0 : -1
   readonly property int speedHeaderIndex: canRunSpeedTest ? (canShareWifi ? 1 : 0) : -1
   readonly property int toggleHeaderIndex: canToggleWifi ? (canShareWifi ? 1 : 0) + (canRunSpeedTest ? 1 : 0) : -1
-  readonly property int headerActionCount: 1 + (canShareWifi ? 1 : 0) + (canRunSpeedTest ? 1 : 0) + (canToggleWifi ? 1 : 0)
+  readonly property int headerActionCount: 2 + (canShareWifi ? 1 : 0) + (canRunSpeedTest ? 1 : 0) + (canToggleWifi ? 1 : 0)
   readonly property bool qrHeaderHasCursor: cursorActive && focusSection === "header" && headerIndex === qrHeaderIndex
   readonly property bool speedHeaderHasCursor: cursorActive && focusSection === "header" && headerIndex === speedHeaderIndex
   readonly property bool toggleHeaderHasCursor: cursorActive && focusSection === "header" && headerIndex === toggleHeaderIndex
@@ -267,6 +282,7 @@ Panel {
     function toggleNetwork() { root.toggleNetwork() }
     function toggleHotspot() { root.toggleHotspot() }
     function hotspotState(): string { return root.hotspotActive ? "on" : "off" }
+    function hotspotSettingsAvailable(): bool { return root.hotspotReady }
     // Compat routes for configs that summon the centered cards through the
     // network target; both cards are their own plugins now.
     function showQr() { root.summonWifiQr(true) }
@@ -279,6 +295,7 @@ Panel {
     if (headerIndex === qrHeaderIndex) summonWifiQr()
     else if (headerIndex === speedHeaderIndex) summonSpeedTest()
     else if (headerIndex === toggleHeaderIndex) toggleNetwork()
+    else if (headerIndex === hotspotGearHeaderIndex) configureHotspot()
     else if (headerIndex === hotspotHeaderIndex) toggleHotspot()
   }
 
@@ -1429,15 +1446,29 @@ Panel {
           Text {
             Layout.fillWidth: true
             textFormat: Text.PlainText
+            readonly property string band: root.hotspotDetails.band === "auto" ? hotspotStrings.t("autoBand")
+              : hotspotStrings.t("band").arg(Commons.I18n.formatNumber(root.hotspotDetails.band === "a" ? 5 : 2.4,
+                                                                       root.hotspotDetails.band === "a" ? 0 : 1))
             text: root.hotspotError || (hotspotAction.running ? hotspotStrings.t("changing")
               : !root.hotspotReady ? hotspotStrings.t("unavailable")
-              : root.hotspotActive ? hotspotStrings.t("on") : hotspotStrings.t("off"))
+              : [root.hotspotDetails.ssid, band, hotspotStrings.t(root.hotspotActive ? "on" : "off")].join(" · "))
             color: root.hotspotError ? root.bar.urgent : root.bar.foreground
             opacity: root.hotspotError ? 1 : 0.65
             font.family: root.bar.fontFamily
             font.pixelSize: Style.font.caption
             wrapMode: Text.WordWrap
           }
+        }
+
+        PanelActionButton {
+          iconText: "󰒓"
+          tooltipText: hotspotStrings.t("configure")
+          foreground: root.bar.foreground
+          fontFamily: root.bar.fontFamily
+          enabled: root.hotspotReady && !hotspotAction.running
+          hasCursor: root.cursorActive && root.focusSection === "header" && root.headerIndex === root.hotspotGearHeaderIndex
+          onHovered: function(on) { if (on) root.setHeaderCursor(root.hotspotGearHeaderIndex) }
+          onClicked: root.configureHotspot()
         }
 
         ToggleSwitch {

@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // The time, alone, until the pointer rests on it. Then it grows from its
@@ -14,12 +15,12 @@ BarWidget {
   moduleName: "mridul.tide-clock"
   fixedEdge: "center"
 
-  readonly property string clockSource: setting("clockSource", "qs:///usr/share/omarchy/shell/plugins/panels/clock/BarWidget.qml")
+  readonly property string clockSource: setting("clockSource", "file:///usr/share/omarchy/shell/plugins/panels/clock/BarWidget.qml")
   readonly property string weatherSource: setting("weatherSource", Qt.resolvedUrl("../mridul.weather/BarWidget.qml"))
   readonly property string aqiSource: setting("aqiSource", Qt.resolvedUrl("../io.github.selenophilezh.aqi/BarWidget.qml"))
   readonly property string dateFormat: setting("dateFormat", "ddd d MMM")
 
-  readonly property color fg: root.bar ? root.bar.barForeground : Color.foreground
+  readonly property color fg: root.bar && root.bar.barForeground !== undefined ? root.bar.barForeground : Commons.Color.foreground
 
   // The stock bar shows every inactive indicator (screen record, reminders and
   // so on) whenever the pointer is near the centre. Tide keeps those in quick
