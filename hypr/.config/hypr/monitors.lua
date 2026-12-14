@@ -36,7 +36,6 @@
 -- Variable refresh rate (0 = off, 1 = always, 2 = fullscreen only, 3 = fullscreen games/video).
 -- hl.config({ misc = { vrr = 2 } })
 
--- Kept from your earlier monitors.lua, which is saved as monitors.lua.bak.1796441651.
 local omarchy_monitor_scale = 1.5
 
 -- Internal BOE panel. The connector is eDP-2, not eDP-1 -- confirmed against
