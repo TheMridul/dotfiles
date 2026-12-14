@@ -35,13 +35,25 @@ prs=$(gh pr list --state all --limit 3000 --json number,state,headRefName,headRe
 
 # Working directories of every process we can read.
 cwds=$(readlink /proc/[0-9]*/cwd 2>/dev/null | sort -u)
-codex=$(find ~/.codex/sessions -name '*.jsonl' -mtime "-$recent_days" 2>/dev/null)
+# Every command and working directory from recent Claude and Codex sessions.
+# Reading only those skips paths that merely showed up in command output. The
+# session running this audit is left out, since it names the paths it checks.
+used=$(mktemp)
+trap 'rm -f "$used"' EXIT
+find ~/.claude/projects ~/.codex/sessions -name '*.jsonl' -mtime "-$recent_days" \
+  ! -path "*${CLAUDE_CODE_SESSION_ID:-no-session}*" -print0 2>/dev/null |
+  xargs -0 -r jq -rR 'fromjson? | objects
+    | (.cwd, (.payload? | objects | .cwd, .arguments, .input),
+       (.message? | objects | .content | arrays | .[] | objects
+        | select(.type == "tool_use") | .input))
+    | .. | strings' 2>/dev/null | sed "s#~/#$HOME/#g" | grep -F / | sort -u >"$used"
+[[ -s $used ]] || echo "warn: found no recent agent sessions to check" >&2
 
-# True when a Claude or Codex session touched this path recently.
+# True when a recent session worked in this path, from any folder.
 recent_chat() {
-  local slug=${1//[\/.]/-}
-  [[ -n $(find "$HOME/.claude/projects/$slug" -name '*.jsonl' -mtime "-$recent_days" -print -quit 2>/dev/null) ]] && return 0
-  [[ -n $codex ]] && xargs -d '\n' grep -lF -e "$1/" -e "$1\"" <<<"$codex" >/dev/null 2>&1
+  local escaped
+  escaped=$(sed 's/[][\\.*^$+?(){}|]/\\&/g' <<<"$1")
+  grep -qE -- "$escaped([^[:alnum:]_.-]|\$)" "$used"
 }
 
 # True when an ignored env file here is missing from, or differs from, main.

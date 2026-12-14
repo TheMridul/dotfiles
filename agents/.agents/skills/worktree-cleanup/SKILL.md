@@ -24,14 +24,14 @@ It fetches the base branch, then prints one row per worktree. Pass `-b` when pul
 | `hold-changes` | Uncommitted or untracked files |
 | `hold-env` | An ignored `.env*` file that differs from the main checkout |
 | `hold-open-pr` | Its branch has an open pull request |
-| `hold-recent` | A Claude or Codex session used it in the last 4 days |
+| `hold-recent` | A Claude or Codex session ran a command in it, from any folder, in the last 4 days |
 | `review` | Commits not shown to be merged, or a check that could not run |
 
 `candidate` is advice, not permission.
 
 ## 2. Check the threads
 
-The script cannot see T3 threads. In T3 Code, list the project's unsettled threads with `t3_thread_list` (`settled: false`, every page). Map each to its checkout with `t3_worktree_list` and its `threadId`: the ref marked `current` carries the `worktreePath`. Hold every worktree that belongs to an unsettled, pinned, running or waiting thread, and the one you are working in. If you cannot map a thread, hold the candidates it might own.
+The script cannot see T3 threads, and it misses a session that reached a worktree through a relative path. In T3 Code, list the project's unsettled threads with `t3_thread_list` (`settled: false`, every page). Map each to its checkout with `t3_worktree_list` and its `threadId`: the ref marked `current` carries the `worktreePath`. Hold every worktree that belongs to an unsettled, pinned, running or waiting thread, and the one you are working in. If you cannot map a thread, hold the candidates it might own.
 
 Outside T3, ask which worktrees are still in use.
 
