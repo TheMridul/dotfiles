@@ -70,8 +70,9 @@ hl.config({
   decoration = {
     blur = {
       enabled = true,
-      size = 8,
-      passes = 3,
+      size = 12,
+      passes = 4,
+      vibrancy = 0.18,
       noise = 0.02,
       brightness = 1.0,
       contrast = 1.0,

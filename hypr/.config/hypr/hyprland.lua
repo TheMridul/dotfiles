@@ -11,6 +11,9 @@ dofile((os.getenv("OMARCHY_PATH") or "/usr/share/omarchy") .. "/default/hypr/boo
 -- omarchy_preinstalled_bindings = false
 
 -- Load Omarchy defaults.
+-- Your own gestures replace Omarchy's defaults.
+omarchy_default_gestures = false
+
 require("default.hypr.omarchy")
 
 -- Put your personal overrides in these files. They're loaded after Omarchy's
@@ -56,6 +59,23 @@ o.window(FLEET, { opacity = "1.0 1.0" })
 local BRAVE = { class = "^brave-origin$" }
 o.window(BRAVE, { tag = "-default-opacity" })
 o.window(BRAVE, { opacity = "1.0 1.0" })
+
+-- Frost Brave only while the active tab is claude.ai. Rules see the window title,
+-- not the URL. Titles end in "Claude - Brave Origin" or "Claude Code - Brave Origin".
+-- Must stay after the opaque BRAVE rule.
+local FROSTED_CLAUDE = { class = "^brave-origin$", title = "^(.* [-–—|] )?Claude( Code)? - Brave Origin$" }
+o.window(FROSTED_CLAUDE, {
+  opacity = "0.80 override 0.80 override 1.0 override",
+  no_blur = false,
+})
+
+-- The claude.ai web app window has its own class, so no title check is needed.
+local FROSTED_CLAUDE_APP = { class = "^brave-claude[.]ai__.*$" }
+o.window(FROSTED_CLAUDE_APP, { tag = "-default-opacity" })
+o.window(FROSTED_CLAUDE_APP, {
+  opacity = "0.80 override 0.80 override 1.0 override",
+  no_blur = false,
+})
 
 -- Zen draws its own translucent, blurred sidebar (zen.widget.linux.transparency),
 -- so keep the window itself opaque; web pages stay solid.
