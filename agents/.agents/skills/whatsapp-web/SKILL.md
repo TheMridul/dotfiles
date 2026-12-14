@@ -76,6 +76,30 @@ Documents (PDF and so on) work the same way through the "Document" menu item.
 3. `zoom` on the box to proofread, then press `Enter`.
 4. Screenshot to confirm the bubble shows in the chat with a tick.
 
+## Send to many people
+
+1. **Pick the right account first.** With several browsers connected, the active
+   one can switch by itself. Call `select_browser` with the right one, then check
+   `localStorage.getItem('last-wid-md')` (the signed-in number) and the browser
+   name before every batch. Stop if either is wrong.
+2. **Check every number before sending.** Type it in the chat search box and read
+   the saved name. Compare names with the list. Show the names, the count and any
+   doubtful matches, then wait for a yes. A number that shows only under "Groups
+   in common" is unsaved; the name there is the person's own profile name.
+3. **Open chats by number** when the list has one:
+   `https://web.whatsapp.com/send?phone=91<number>&text=<encoded text>`, then wait
+   about 20 s. If there is no number, search the saved name. If names clash, ask.
+4. **Before each send**, read the chat header and the whole message box with
+   JavaScript. Check the name, the link and that this link was not sent before.
+5. **Find the send button in a fresh screenshot** each time: the window height
+   changes. After clicking, screenshot for the bubble and tick. A click alone is
+   not proof; the text may still be a draft.
+6. Never chain clicks on the chat list right after a send. The search clears and
+   the list moves, so the click lands elsewhere.
+7. Ask that nobody use that browser window. Stop if text you did not type appears.
+8. Send about 25, then pause. Mark each guest as sent only after seeing the tick,
+   and keep browser batches under 60 s of waiting or they time out.
+
 ## Pitfalls seen
 
 - **Video stuck on a spinner, no preview:** WhatsApp rejects odd encodes. Screen
