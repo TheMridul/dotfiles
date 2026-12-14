@@ -83,8 +83,6 @@ BarWidget {
     text: "󰍽"
     fontFamily: "JetBrainsMono Nerd Font Mono"
     labelText: root.vertical ? "" : root.label
-    slotSize: root.vertical ? Style.bar.iconSlot : Math.max(Style.bar.iconSlot * 2,
-      labelWidth + Style.bar.iconCanvas + Style.space(12))
     active: root.critical
     dimmed: !root.available
     interactive: true
