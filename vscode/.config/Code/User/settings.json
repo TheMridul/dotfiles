@@ -1,4 +1,4 @@
-{ "workbench.colorTheme": "Omarchy",
+{ "workbench.colorTheme": "Tokyo Night", 
 "update.mode": "none",
 "chat.instructionsFilesLocations": {
     ".github/instructions": true,
@@ -36,17 +36,20 @@
 "claudeCode.hideOnboarding": true,
 "editor.fontVariations": false,
 "chat.mcp.gallery.enabled": true,
-"github.copilot.enable": {
-    "*": false,
-    "plaintext": false,
-    "markdown": false,
-    "scminput": false
-},
 "redhat.telemetry.enabled": false,
 "workbench.editor.empty.hint": "hidden",
 "workbench.layoutControl.enabled": false,
 "C_Cpp.default.cStandard" :"gnu17",
 "C_Cpp.default.compilerPath": "/usr/bin/gcc",
-"makefile.configureOnOpen": true
+"makefile.configureOnOpen": true,
+"editor.textMateWebAssembly": true,
+"chat.sessionSync.enabled": true,
+"liveServer.settings.donotShowInfoMsg": true,
+"github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false
+}
 }
 
