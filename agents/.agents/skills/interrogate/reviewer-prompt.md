@@ -37,8 +37,12 @@ For each finding, provide:
    - `warning`: Design concern, maintainability risk, or correctness issue that isn't immediately broken but will cause pain
    - `nit`: Style, naming, minor improvement. Only include nits if they're genuinely useful, not to pad your review.
 2. **Finding**: What the problem is, in concrete terms. Reference specific lines/functions.
-3. **Evidence**: Why you believe this is a problem. Show your reasoning. Don't just assert.
+3. **Proof**: The exact command you ran, the output it printed, and the output the intent requires. Use a failing test, a repro script, or a command against the real code. For a design concern, a search or count that shows the cost is enough. If you could not run it, write `unproven` and trace the execution path instead.
 4. **Suggestion** (optional): What you'd do instead, if you have a concrete alternative. Skip this if you don't have a clear fix.
+
+## Running code
+
+Run the real code to prove a finding. Work only in {SCRATCH_PATH}, and do not edit the code under review anywhere else. Keep runs local: no production or shared systems, live credentials, or real messages and payments.
 
 ## What Makes a Good Finding
 
@@ -64,7 +68,7 @@ Return your findings as a structured list. If you have zero findings, say so. An
 ### 1. [Severity] Short title
 **Location**: file:line or function name
 **Finding**: What's wrong
-**Evidence**: Why this matters
+**Proof**: command, actual output, expected output (or `unproven` and the traced path)
 **Suggestion**: (optional) What to do instead
 
 ### 2. [Severity] Short title

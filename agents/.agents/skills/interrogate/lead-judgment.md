@@ -15,6 +15,10 @@ You have the full conversation context. Use it.
 
 ## Filtering Principles
 
+### Proof Before Act On
+
+A finding enters "Act on" only after you reran its command and saw the failure. A convincing argument is not proof, and neither is several reviewers agreeing. A serious finding that cannot be run safely goes under "Consider", marked unproven, with the check that would settle it. Do not drop a security finding just because it is hard to reproduce.
+
 ### Nitpick Gravity
 
 Reviewers, especially adversarial ones, tend to fill their review. If they don't find critical issues, they'll inflate nits to fill the space. If a reviewer's findings are all nits and style preferences, the code is probably fine. Say so.
