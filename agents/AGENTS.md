@@ -94,6 +94,12 @@ from a memory.
 rewrites, deployments, deletions, and changes to a shared or production system
 need a yes first.
 
+**Merge `dhanly-in` pull requests with the work email.** Git picks the commit
+email from the repo's owner, but GitHub ignores that for pull request merges.
+From inside the repo, run
+`gh pr merge <number> --author-email "$(git config user.email)"` with the usual
+merge method, not a harness merge tool, which cannot set the email.
+
 **Times in IST.** Every clock time in a reply is IST (UTC+5:30), including ETAs,
 tables and schedules. Convert UTC from git, AWS and job logs; add the UTC time in
 brackets only when it helps match a log line.
