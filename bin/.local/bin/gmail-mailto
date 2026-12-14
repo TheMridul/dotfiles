@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Open a mailto: link as a Gmail draft in Brave. With no link, open the inbox.
+set -euo pipefail
+
+url="https://mail.google.com/mail/"
+if [[ "${1:-}" == [Mm][Aa][Ii][Ll][Tt][Oo]:* ]]; then
+  # Gmail reads the recipient, subject, cc and body out of the whole link.
+  url+="?extsrc=mailto&url=$(jq -rn --arg v "$1" '$v | @uri')"
+fi
+
+exec brave-origin "$url"

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Switch bar profile
+Exec=/home/mridul/.local/bin/bar-profile toggle
+Icon=bar-profile
+Terminal=false
+Categories=Settings;

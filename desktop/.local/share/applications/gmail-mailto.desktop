@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Gmail
+Comment=Open email links as a Gmail draft in Brave
+Exec=/home/mridul/.local/bin/gmail-mailto %u
+Icon=brave-origin
+Terminal=false
+NoDisplay=true
+MimeType=x-scheme-handler/mailto;
