@@ -1,5 +1,6 @@
 [core]
-  excludesfile = ~/.gitignore
+  # The global ignore list is ~/.config/git/ignore, git's default path. It was
+  # ~/.gitignore, but stow never links a .gitignore, so that file never arrived.
   editor = nvim
   ignorecase = false
 
@@ -34,8 +35,8 @@
   llog = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
 
   # Sync with upstream
-  up = fetch upstream main && merge upstream/main
-  upr = fetch upstream main && rebase upstream/main
+  up = "!git fetch upstream main && git merge upstream/main"
+  upr = "!git fetch upstream main && git rebase upstream/main"
 
   # Search & diff commits interactively
   find = "!f() { \
@@ -48,18 +49,13 @@
     echo \"$commits\" | fzf -m | awk '{print $1}' | xargs -r -I {} git show --color=always {}; \
   }; f"
 
+# git's built-in nvimdiff tool. A custom cmd here passed opendiff's
+# -ancestor/-merge flags, which nvim rejects.
 [merge]
   tool = nvimdiff
 
 [diff]
   tool = nvimdiff
-
-[difftool "nvimdiff"]
-  cmd = nvim -d \"$LOCAL\" \"$REMOTE\"
-
-[mergetool "nvimdiff"]
-  cmd = nvim -d \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
-  trustExitCode = true
 
 [filter "lfs"]
   clean = git-lfs clean -- %f
