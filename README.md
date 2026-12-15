@@ -20,7 +20,7 @@ import of that base, with my own changes on top.
 - 📦 Lazygit config
 - 🔎 Ripgrep config
 - 🔤 Fontconfig (JetBrainsMono Nerd Font for monospace)
-- 🛠️ Tmux configuration with plugins and custom keybindings
+- 🛠️ Tmux configuration with custom keybindings
 - 📋 Git configuration
 - 💻 VS Code settings and keybindings
 - 🔊 `read-aloud`, speaks the current selection with Kokoro-82M on CPU
