@@ -15,6 +15,7 @@ import of that base, with my own changes on top.
 - 🐚 Omarchy shell: the Tide bar (see below), custom branding, and a cloned monitor panel
 - ⚡ Neovim via the official [`omarchy-nvim`](https://github.com/LazyVim/LazyVim) package (package-managed, theme-synced automatically; run `omarchy update` then `omarchy-nvim-refresh` to update)
 - 🐟 Fish shell config with Starship setup and personal aliases
+- 🕘 Atuin history settings, with the same secret filter as fish's history
 - ✨ Starship prompt
 - 📊 btop and fastfetch
 - 📦 Lazygit config
