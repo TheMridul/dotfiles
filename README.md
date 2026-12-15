@@ -11,7 +11,7 @@ import of that base, with my own changes on top.
 
 ## Features
 
-- 🖥️ Hyprland window manager (native Lua config, Omarchy 4.5)
+- 🖥️ Hyprland window manager (native Lua config, Omarchy 4.6)
 - 🐚 Omarchy shell: the Tide bar (see below), custom branding, and a cloned monitor panel
 - ⚡ Neovim via the official [`omarchy-nvim`](https://github.com/LazyVim/LazyVim) package (package-managed, theme-synced automatically; run `omarchy update` then `omarchy-nvim-refresh` to update)
 - 🐟 Fish shell config with Starship setup and personal aliases
@@ -19,7 +19,7 @@ import of that base, with my own changes on top.
 - 📊 btop and fastfetch
 - 📦 Lazygit config
 - 🔎 Ripgrep config
-- 🔤 Fontconfig (Iosevka Nerd Font for monospace)
+- 🔤 Fontconfig (JetBrainsMono Nerd Font for monospace)
 - 🛠️ Tmux configuration with plugins and custom keybindings
 - 📋 Git configuration
 - 💻 VS Code settings and keybindings
@@ -108,9 +108,15 @@ stow --no-folding fish
 stow --no-folding starship
 ```
 
-Install packages selectively. Do not stow `claude` or `scripts`, and merge the
-`hypr` and `omarchy` packages against the current Omarchy defaults before
-stowing them.
+Install packages selectively. Do not stow `agents`, `claude` or `scripts`:
+`scripts/install-agent-context.sh` links the first two (see below), and stow
+refuses `agents` anyway because of its absolute links into `/usr/share/omarchy`.
+Merge the `hypr` and `omarchy` packages against the current Omarchy defaults
+before stowing them.
+
+The Classic and Omarchy bar profiles use the Deadbeat widget
+(`io.github.themridul.deadbeat`), which is not tracked here. Install it from
+[TheMridul/deadbeat](https://github.com/TheMridul/deadbeat).
 
 The `bin` package installs `read-aloud`, bound to `SUPER + ALT + R` in the
 `hypr` package. It speaks whatever is in the primary selection. The models are
@@ -235,6 +241,7 @@ Restore custom service activation separately when needed:
 
 ```fish
 systemctl --user enable slay50-battery.service
+systemctl --user enable easyeffects.service webcam-tune.service
 systemctl --user enable --now agents-private-sync.timer
 systemctl --user enable --now aws-session.timer
 ```
