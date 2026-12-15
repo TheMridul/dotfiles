@@ -20,7 +20,7 @@ import of that base, with my own changes on top.
 - 📦 Lazygit config
 - 🔎 Ripgrep config
 - 🔤 Fontconfig (Iosevka Nerd Font for monospace)
-- 🛠️ Tmux configuration with plugins and custom keybindings
+- 🛠️ Tmux configuration with custom keybindings
 - 📋 Git configuration
 - 💻 VS Code settings and keybindings
 - 🔊 `read-aloud`, speaks the current selection with Kokoro-82M on CPU
@@ -221,8 +221,7 @@ The desktop configuration was first copied from the live Omarchy setup on
   retained so local plugin edits survive removal or upstream changes.
 
 The root Git ignore file and the active XDG Git and tmux configs are also
-included. The older `~/.tmux.conf` remains available alongside the active
-`~/.config/tmux/tmux.conf`; choose the applicable config when restoring.
+included.
 
 These additions are copies of the live files; existing live files have not
 been replaced with symlinks. Refresh the copies before relying on this repo
