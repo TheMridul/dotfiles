@@ -28,6 +28,8 @@ tty=()
 host=$1 script=$2; shift 2
 puts=() gets=() to='' out=''
 while [[ $# -gt 0 ]]; do
+  # Every option takes a value; a trailing one would trip set -u on $2.
+  [[ $# -ge 2 ]] || usage
   case $1 in
     --put) puts+=("$2"); shift 2 ;;
     --get) gets+=("$2"); shift 2 ;;
