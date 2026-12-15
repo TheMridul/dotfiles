@@ -29,12 +29,18 @@ link_if_missing() {
 }
 
 # Shared layer. ~/.agents is a private repo holding memory/ and MACHINE.md;
-# on a fresh machine, check it out before linking the public parts in.
+# on a fresh machine, check it out before linking the public parts in. A run
+# whose fetch failed leaves an empty repo behind, so retry until there is a
+# commit rather than until .git exists.
 private_repo=${AGENTS_PRIVATE_REPO:-TheMridul/agents-private}
-if [[ ! -d $shared/.git ]] && command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then
+private_repo_missing() {
+  [[ ! -d $shared/.git ]] || ! git -C "$shared" rev-parse -q --verify HEAD >/dev/null
+}
+if private_repo_missing && command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then
   mkdir -p "$shared"
-  git -C "$shared" init -q -b main
-  git -C "$shared" remote add origin "https://github.com/$private_repo.git"
+  [[ -d $shared/.git ]] || git -C "$shared" init -q -b main
+  git -C "$shared" remote get-url origin >/dev/null 2>&1 ||
+    git -C "$shared" remote add origin "https://github.com/$private_repo.git"
   if git -C "$shared" fetch -q origin main; then
     git -C "$shared" checkout -q -t origin/main ||
       printf 'Local files block checking out %s; merge them by hand\n' "$private_repo" >&2
@@ -131,6 +137,8 @@ for host in com.anthropic.claude_code_browser_extension.json com.openai.codexext
   src="$HOME/.config/google-chrome/NativeMessagingHosts/$host"
   [[ -f $src ]] || continue
   for profile in "$HOME"/.config/BraveSoftware/Brave-Origin*/; do
+    # Without a match the glob stays literal; skip it rather than create it.
+    [[ -d $profile ]] || continue
     mkdir -p "$profile/NativeMessagingHosts"
     ln -sfn "$src" "$profile/NativeMessagingHosts/$host"
   done
