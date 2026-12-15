@@ -228,8 +228,7 @@ The desktop configuration was first copied from the live Omarchy setup on
   retained so local plugin edits survive removal or upstream changes.
 
 The root Git ignore file and the active XDG Git and tmux configs are also
-included. The older `~/.tmux.conf` remains available alongside the active
-`~/.config/tmux/tmux.conf`; choose the applicable config when restoring.
+included.
 
 These additions are copies of the live files; existing live files have not
 been replaced with symlinks. Refresh the copies before relying on this repo
