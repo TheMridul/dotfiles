@@ -1,6 +1,6 @@
 # Keep API tokens out of fish history. A Cloudflare token pasted into a curl
 # command sat in the history for days before anyone noticed. Atuin has its
-# own copy of these patterns in ~/.config/atuin/config.toml (history_filter).
+# own copy of these patterns in atuin/.config/atuin/config.toml (history_filter).
 #
 # Defining this function replaces fish's default rule of skipping commands
 # that start with a space, so that rule is kept here too.

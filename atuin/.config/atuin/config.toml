@@ -1,0 +1,21 @@
+# Only the settings that differ from Atuin's defaults. `atuin` writes a fully
+# commented default file on first run; this one replaces it.
+
+# Keep API tokens out of the history database. fish skips them through
+# fish/.config/fish/conf.d/history-secrets.fish, but Atuin records commands
+# through its own hook, so it needs the same patterns. Keep the two lists in
+# step.
+history_filter = [
+  "cf[a-z]t_[A-Za-z0-9]{20,}",
+  "gh[pousr]_[A-Za-z0-9]{20,}",
+  "github_pat_\\w{20,}",
+  "sk-(ant|proj)-[\\w-]{20,}",
+  "\\b(AKIA|ASIA)[0-9A-Z]{16}\\b",
+  "xox[abpr]-[\\w-]{10,}",
+  "AIza[\\w-]{30,}",
+  "Bearer\\s+[\\w.~+/-]{20,}",
+  "-----BEGIN [A-Z ]*PRIVATE KEY",
+]
+
+# Enter runs the selected command instead of only pasting it.
+enter_accept = true
