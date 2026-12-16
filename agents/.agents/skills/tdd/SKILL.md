@@ -1,21 +1,24 @@
 ---
 name: tdd
-description: "Use for an explicit TDD or regression-test request, or a bug with an obvious, cheap local test path. Skip when testing needs costly or unclear setup."
+description: "Write the failing test before the code. Use for an explicit TDD request, a new feature or logic change in a large codebase, or a bug with a cheap local test path. Skip when testing needs costly or unclear setup."
 ---
 
-# TDD Bug Fix
+# TDD
 
-When fixing a bug with a clear, cheap test path, make the broken behavior executable before changing production code. The goal is a focused regression test that fails before the fix and passes after it.
+Make the wanted behavior executable before changing production code: a focused test that fails before the change and passes after it.
+
+- **Bug:** the test reproduces the bug. It is also the proof that the bug is real; without a failing run, report the bug as unproven.
+- **Feature or logic change in a large codebase:** write the test for the new behavior first, from the caller's side, and confirm it fails because the behavior is missing, not because of a typo or a missing import. Then implement until it passes. For a feature with several behaviors, take them one at a time: one failing test, the code for it, then the next.
 
 Do not force a test when it would be impractical. If the available test would require broad harness setup, brittle mocks, slow end-to-end infrastructure, production-only state, vague reproduction steps, or large unrelated fixture churn, skip adding a new test and use the closest useful verification instead.
 
 ## Workflow
 
-1. **Understand the bug.** Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.
+1. **Understand the behavior.** Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.
 2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test already used for that codepath. If no practical test path is obvious, do not create one from scratch just to satisfy the workflow.
 3. **Write the failing test first.** Add the smallest focused test that would have caught the bug. The test should encode intended behavior, not mirror the current implementation.
 4. **Run the new test before fixing.** Confirm it fails for the intended reason. If it passes or fails for an unrelated reason, correct the test or reproduction before editing the implementation.
-5. **Fix the bug.** Make the smallest production change that satisfies the intended behavior while preserving nearby contracts.
+5. **Make it pass.** Make the smallest production change that satisfies the intended behavior while preserving nearby contracts.
 6. **Rerun the regression test.** Confirm the test now passes.
 7. **Run nearby validation.** Run relevant adjacent tests, type checks, lint, or scenario checks when the change has broader risk.
 
@@ -44,4 +47,4 @@ Report the evidence, not just the outcome:
 
 ## Model quirks
 
-For Astra, stop once the relevant regression and required adjacent checks pass. For Sonnet 5.5 at low effort and Haiku 5.5 at low or medium, require actual check output before accepting completion; a command that failed to start is not passing evidence. See [model quirks](../claude-collab/references/model-quirks.md) only when adapting the workflow for that model.
+For Astra, stop once the relevant regression and required adjacent checks pass. For Sonnet 5.5 at low effort and Haiku 5.5 at low or medium, require actual check output before accepting completion; a command that failed to start is not passing evidence. See [model quirks](../orchestrate/references/model-quirks.md) only when adapting the workflow for that model.

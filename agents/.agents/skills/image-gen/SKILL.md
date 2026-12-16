@@ -9,7 +9,7 @@ Use the current environment's image-generation tool directly when available. Whe
 
 ## Delegate when needed
 
-In T3 Code, read [T3 execution](../claude-collab/references/t3-code.md) and use `delegate_task` targeting the available Codex instance with model `gpt-6.1-sol`. Give it the visual brief, accessible reference paths, and output requirements; require the actual image-generation tool, not a text description or a code-drawn substitute. Follow the returned completion instructions rather than polling. Do not run the shell command below inside T3. If Codex or its image tool is unavailable, report the limitation without silently changing providers or generating a substitute.
+In T3 Code, read [T3 execution](../orchestrate/references/t3-code.md) and use `delegate_task` targeting the available Codex instance with model `gpt-6.1-sol`. Give it the visual brief, accessible reference paths, and output requirements; require the actual image-generation tool, not a text description or a code-drawn substitute. Follow the returned completion instructions rather than polling. Do not run the shell command below inside T3. If Codex or its image tool is unavailable, report the limitation without silently changing providers or generating a substitute.
 
 For an image the user wants to save, post, or use elsewhere, require a saved PNG and its absolute path. Verify the returned artifact before presenting it. If the image tool only returns an inline artifact, do not invent a local path; report the export limitation. Claude remains responsible for returning the result to the user.
 
@@ -31,4 +31,4 @@ Confirm the file exists and inspect it with an available image viewer. Check the
 
 ## Model quirks and cost
 
-Keep the delegation brief focused on producing and saving the image. Use [model quirks](../claude-collab/references/model-quirks.md) only when the coordinator needs tuning. Check [current pricing](https://learn.chatgpt.com/docs/pricing) when cost matters rather than relying on a fixed token-price ratio or assuming the user's configured default. Do not report usage telemetry as proof of a separate charge.
+Keep the delegation brief focused on producing and saving the image. Use [model quirks](../orchestrate/references/model-quirks.md) only when the coordinator needs tuning. Check [current pricing](https://learn.chatgpt.com/docs/pricing) when cost matters rather than relying on a fixed token-price ratio or assuming the user's configured default. Do not report usage telemetry as proof of a separate charge.

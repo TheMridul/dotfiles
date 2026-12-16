@@ -9,7 +9,7 @@ Fan out N parallel attempts at the same task (N is three unless the user names m
 
 ## Execution in T3 Code
 
-When running in T3 Code, read [T3 execution](../claude-collab/references/t3-code.md) before launching workers. That route replaces shell launch, manual worktree creation, polling, and session-resume instructions below; retain the task framing, review, synthesis, and verification requirements. Outside T3, keep the existing workflow.
+When running in T3 Code, read [T3 execution](../orchestrate/references/t3-code.md) before launching workers. That route replaces shell launch, manual worktree creation, polling, and session-resume instructions below; retain the task framing, review, synthesis, and verification requirements. Outside T3, keep the existing workflow.
 
 ## Start
 
@@ -33,7 +33,7 @@ The N candidates will receive the same prompt, so the prompt is the contract. Ge
 
 ## Phase B: Fan out
 
-Launch independent workers with the agent mechanism available in the current environment. Give each the task, shared grounding, its own output path, and instructions to produce the artifact and a short rationale. Keep concurrent writes isolated.
+Launch all workers at once, in the background, with the agent mechanism available in the current environment. Give each the task, shared grounding, its own output path, and instructions to produce the artifact and a short rationale. Keep concurrent writes isolated.
 
 The rationale is mandatory. Without it, you cannot tell whether a candidate's structure is principled or accidental, which makes Phase E grafting unreliable. Each rationale names the alternatives the candidate considered and what it rejected.
 
@@ -41,7 +41,7 @@ If a candidate fails to produce output, proceed with N-1 and note the dropout in
 
 ## Phase C: Cross-judge
 
-After all candidates complete, use an independent judge when the choice is consequential or close. Give it the rubric and complete candidates, and ask it to recommend a base with reasons. Do not judge partial outputs.
+After all candidates complete, use an independent judge when the choice is consequential or close. Take the judge from a different provider than yours (Fable counts as Claude), so it does not share your blind spots; if none is available, say the check did not run. Give it the rubric and complete candidates, and ask it to recommend a base with reasons. Do not judge partial outputs.
 
 ## Phase D: Pick a base
 
@@ -75,4 +75,4 @@ One synthesized artifact. One short synthesis note alongside, naming the base, t
 
 ## Model quirks
 
-For Astra, make the intended parallel attempts explicit. For Sonnet 5.5, constrain candidates to the artifact and required checks. For Haiku 5.5, keep each brief short and require an observable result. A progress-only turn does not complete an Opus 5.5 candidate. See [model quirks](../claude-collab/references/model-quirks.md) only when adapting the workflow for that model.
+For Astra, make the intended parallel attempts explicit. For Sonnet 5.5, constrain candidates to the artifact and required checks. For Haiku 5.5, keep each brief short and require an observable result. A progress-only turn does not complete an Opus 5.5 candidate. See [model quirks](../orchestrate/references/model-quirks.md) only when adapting the workflow for that model.

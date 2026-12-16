@@ -90,6 +90,22 @@ or removing a skill in `~/.agents/skills`.
 history or the running system before acting on it, hardest of all when it came
 from a memory.
 
+**Prove a bug before calling it one.** A bug you find or a reviewer reports
+is a suspicion until a run shows it: a failing test, a repro script, or output
+next to the output the code should give. Report the command and what it
+printed; fix nothing you could not reproduce, and call it unproven.
+
+**Answer an impossible target with data.** For a request like "make it 100x
+faster", measure first: profile the current cost, find the floor (I/O, network,
+algorithmic bound, hardware) and show how close the best design gets. Report the
+gap with numbers and commands, then build the best achievable version.
+
+**Test first in large codebases.** A feature or logic change in a large project
+starts from a test that fails for the right reason (`tdd` skill).
+
+**Large, broad work goes through `orchestrate`**, which splits it across
+providers, models and accounts and verifies the merged result.
+
 **Ask before anything irreversible or outward-facing.** Force-pushes, history
 rewrites, deployments, deletions, and changes to a shared or production system
 need a yes first.

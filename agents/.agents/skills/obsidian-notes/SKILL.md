@@ -165,4 +165,4 @@ Then check by hand that a from-scratch note exists, that it covers every concept
 
 ## Model quirks
 
-For Astra, the requested guide and concept set define the completion scope; do not stop after producing only the first note. For Sonnet 5.5, preserve the requested graph shape without adding extra notes. For Haiku 5.5, verify the files and links before claiming the set is complete. Derivations in the notes are teaching content, not requests for private internal reasoning. See [model quirks](../claude-collab/references/model-quirks.md) when adapting the task.
+For Astra, the requested guide and concept set define the completion scope; do not stop after producing only the first note. For Sonnet 5.5, preserve the requested graph shape without adding extra notes. For Haiku 5.5, verify the files and links before claiming the set is complete. Derivations in the notes are teaching content, not requests for private internal reasoning. See [model quirks](../orchestrate/references/model-quirks.md) when adapting the task.

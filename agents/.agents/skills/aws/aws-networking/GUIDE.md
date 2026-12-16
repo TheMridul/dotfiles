@@ -113,4 +113,4 @@ For authoritative guidance, point users to the [AWS Well-Architected Framework S
 
 ## Agent model quirks
 
-When adapting the agent running this skill, use only the relevant [model quirk note](../../claude-collab/references/model-quirks.md). These notes do not establish which models or inference settings this AWS service supports.
+When adapting the agent running this skill, use only the relevant [model quirk note](../../orchestrate/references/model-quirks.md). These notes do not establish which models or inference settings this AWS service supports.

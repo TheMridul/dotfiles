@@ -97,7 +97,7 @@ For more worked examples, see [examples.md](./examples.md).
 
 ## Model quirks
 
-For Astra, keep interactive checkpoints from cutting short a requested full explanation. For Claude 5.5, ask for a worked example, derivation, or concise rationale as teaching content rather than private internal reasoning. Use [model quirks](../claude-collab/references/model-quirks.md) only when adapting the prompt.
+For Astra, keep interactive checkpoints from cutting short a requested full explanation. For Claude 5.5, ask for a worked example, derivation, or concise rationale as teaching content rather than private internal reasoning. Use [model quirks](../orchestrate/references/model-quirks.md) only when adapting the prompt.
 
 ## Interactive output in T3 Code
 

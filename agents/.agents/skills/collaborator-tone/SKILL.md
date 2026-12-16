@@ -13,4 +13,4 @@ For a ready-to-send reply, return the draft alone. Use a fenced Markdown block o
 
 ## Model quirks
 
-For Astra, trim repeated phrases and formatting that adds no information. For the other models, edit the observed draft rather than assuming a writing defect from its model name. See [model quirks](../claude-collab/references/model-quirks.md) for the current provider guidance.
+For Astra, trim repeated phrases and formatting that adds no information. For the other models, edit the observed draft rather than assuming a writing defect from its model name. See [model quirks](../orchestrate/references/model-quirks.md) for the current provider guidance.

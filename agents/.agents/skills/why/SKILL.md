@@ -22,4 +22,4 @@ Lead with the most supported explanation and cite it. Then distinguish what the 
 
 ## Model quirks
 
-For Haiku 5.5, give retrieval a bounded evidence question and a date range. For Sonnet 5.5, explicitly retrieve records when current facts matter. For Astra, stop once the relevant evidence supports the answer, without inventing more investigation phases. See [model quirks](../claude-collab/references/model-quirks.md) only when adapting the workflow for that model.
+For Haiku 5.5, give retrieval a bounded evidence question and a date range. For Sonnet 5.5, explicitly retrieve records when current facts matter. For Astra, stop once the relevant evidence supports the answer, without inventing more investigation phases. See [model quirks](../orchestrate/references/model-quirks.md) only when adapting the workflow for that model.
