@@ -14,7 +14,7 @@ The tool allowlist is an enforcement boundary. `--strict-mcp-config` prevents in
 
 ## Isolated writer
 
-Codex first verifies that the relevant baseline is clean and creates a dedicated branch and worktree under a task-specific `/tmp` directory. Run the worker with that worktree as its working directory:
+The lead first verifies that the relevant baseline is clean and creates a dedicated branch and worktree under a task-specific `/tmp` directory. Run the worker with that worktree as its working directory:
 
 ```text
 claude -p --name <unique-name> --permission-mode acceptEdits --tools Read,Glob,Grep,Edit,Write,Bash --output-format json < /tmp/<task>/brief.md
@@ -32,7 +32,7 @@ claude -p --resume <session-id> --permission-mode <original-mode> --tools <origi
 
 Do not weaken permissions on resume.
 
-These commands intentionally use the normal installed Claude Code session and its existing Claude.ai subscription authentication. Do not set `ANTHROPIC_API_KEY`, use `--bare`, or otherwise switch to API-key billing unless the user asked for that billing path. JSON output may contain an API-equivalent `total_cost_usd` telemetry field even when the authenticated account is using a Claude subscription; treat it as usage telemetry rather than proof of a separate charge.
+Run from Codex or another harness, these commands use the normal installed Claude Code session and its existing Claude.ai subscription authentication. Do not set `ANTHROPIC_API_KEY`, use `--bare`, or otherwise switch to API-key billing unless the user asked for that billing path. JSON output may contain an API-equivalent `total_cost_usd` telemetry field even when the authenticated account is using a Claude subscription; treat it as usage telemetry rather than proof of a separate charge.
 
 ## Model mix
 

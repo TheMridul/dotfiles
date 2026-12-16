@@ -5,7 +5,7 @@ description: "Explain how a codebase subsystem works, including its runtime flow
 
 # How
 
-Trace the relevant code from entry point to effect, including the data passed between components. Explain only the concepts and files needed to answer the question. Cite current files and line numbers for claims about behavior.
+If the scope is ambiguous, state your reading of it and start exploring; the user can redirect. Trace the relevant code from entry point to effect, including the data passed between components. Explain only the concepts and files needed to answer the question. Cite current files and line numbers for claims about behavior.
 
 For a narrow question, read and explain directly. For a broad subsystem, split independent areas among agents only when separate exploration will save time or isolate substantial context. Synthesize their findings yourself and resolve conflicts against the code. Do not require an agent just to write the explanation.
 
@@ -21,4 +21,4 @@ Distinguish observed behavior from a proposed change. Use **why** only when hist
 
 ## Model quirks
 
-For Sonnet 5.5 and Haiku 5.5, inspect the current files before making a runtime claim. For Astra, answer the requested scope before offering optional further exploration. See [model quirks](../claude-collab/references/model-quirks.md) only when adapting the workflow for that model.
+For Sonnet 5.5 and Haiku 5.5, inspect the current files before making a runtime claim. For Astra, answer the requested scope before offering optional further exploration. See [model quirks](../orchestrate/references/model-quirks.md) only when adapting the workflow for that model.

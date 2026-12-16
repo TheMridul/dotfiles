@@ -19,7 +19,7 @@ Group what you find into classes. A class counts once it has happened twice, or 
 
 1. **Structure.** Give the state one owner and the task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source. Delete the dead code an agent would copy.
 2. **Types, then lint or a CI check.** Make the bad state fail to compile. If it still compiles, add a check whose error names the function or file to use instead. If the bad pattern is already common, fail only on new uses.
-3. **Tests.** Test the behavior. Fix a test that still passes when the behavior breaks.
+3. **Tests.** Test the behavior. Fix or delete a test that still passes when the behavior breaks, or that fails when only the internals change.
 4. **A written rule.** Only for judgment calls. Nothing fails when an agent skips it.
 
 Prefer the checks the repo already runs to a new tool. A small script in the existing check command beats a new lint framework.
@@ -34,11 +34,13 @@ Keep each class a separate change. Follow the repo's own branch and commit rules
 
 Prove each check against a real past mistake: reintroduce it, or run the check on the old commit in a scratch copy, and confirm it fails for the right reason. Then confirm the current tree passes. A check that has never failed is unproven, so say so. Run the same command locally and in CI.
 
-An exception goes on the offending line with its reason.
+An exception goes on the offending line with its reason, an expiry date, and the name of the person who approved it.
 
 ## 5. Shrink the written rules
 
 Once a check enforces a rule, cut that rule in AGENTS.md to a short line naming the check, or delete it when the mistake is no longer possible. The file should get shorter. Keep rules that nothing enforces, and do not remove one the user wrote without saying so.
+
+Keep a small table in the project's AGENTS.md that pairs each rule with what enforces it (`check`, test, type, or `none`). When the user corrects an agent and the rule was already in the table with `none`, that is a repeat: fix it at the highest level in the same change instead of rewording the rule.
 
 ## Report
 

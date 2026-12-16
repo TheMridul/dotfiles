@@ -23,4 +23,4 @@ Give the answer or recommendation first, followed by the evidence and tradeoffs 
 
 ## Model quirks
 
-For Haiku 5.5, include the current date and explicitly request retrieval for changing facts, especially with a long prompt or low effort. Sonnet 5.5 can also answer changing questions from training knowledge; check the relevant source. For Astra, avoid turning optional context questions into a reason to stop useful work. Apply only the relevant note in [model quirks](../claude-collab/references/model-quirks.md).
+For Haiku 5.5, include the current date and explicitly request retrieval for changing facts, especially with a long prompt or low effort. Sonnet 5.5 can also answer changing questions from training knowledge; check the relevant source. For Astra, avoid turning optional context questions into a reason to stop useful work. Apply only the relevant note in [model quirks](../orchestrate/references/model-quirks.md).

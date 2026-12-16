@@ -69,7 +69,7 @@ At higher effort it can add supporting files or extra review rounds beyond the t
 
 ### Claude Fable 5.2
 
-No checked provider notes yet in `claude-collab/references/model-quirks.md`. Apply the Opus checks: strip unrequested extras and confirm the code was actually run.
+No checked provider notes yet in `orchestrate/references/model-quirks.md`. Apply the Opus checks: strip unrequested extras and confirm the code was actually run.
 
 ### GPT-6.1 Sol and GPT-6.2 Sol
 
@@ -79,4 +79,4 @@ Validate the Astra tendencies below rather than assuming them. Watch most for he
 
 Can ask for approval before finishing useful work: once the brief is clear, write, run, and hand back without stopping to check in. Can follow this skill too literally where rules seem to clash; the brief wins over this skill, and this skill wins over general style habits. Formats answers heavily: keep the walkthrough plain. Can test a small fix too broadly: run the brief's examples, not a whole new test suite.
 
-Source for the tendencies: [model quirks](../claude-collab/references/model-quirks.md). Recheck it when a model is added or updated.
+Source for the tendencies: [model quirks](../orchestrate/references/model-quirks.md). Recheck it when a model is added or updated.

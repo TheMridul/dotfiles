@@ -43,7 +43,7 @@ Stay anchored to the deck: cover every slide, and cut what no slide raises, such
 
 ## Model quirks
 
-For Astra, finish a requested full lesson before ending at a check question. For Sonnet 5.5 and Opus 5.5, use crop or zoom tools when dense charts or drawings need them. For Haiku 5.5, keep the selected page scope and completion condition explicit. Mathematical derivations and execution traces are teaching content; do not request private internal reasoning. Verify each page claim against the deck. See [model quirks](../claude-collab/references/model-quirks.md) when adapting the lesson.
+For Astra, finish a requested full lesson before ending at a check question. For Sonnet 5.5 and Opus 5.5, use crop or zoom tools when dense charts or drawings need them. For Haiku 5.5, keep the selected page scope and completion condition explicit. Mathematical derivations and execution traces are teaching content; do not request private internal reasoning. Verify each page claim against the deck. See [model quirks](../orchestrate/references/model-quirks.md) when adapting the lesson.
 
 ## Interactive output in T3 Code
 

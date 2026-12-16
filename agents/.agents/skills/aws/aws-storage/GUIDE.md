@@ -182,4 +182,4 @@ When loaded through the AWS MCP server's retrieve_skill tool: the skill is not i
 | Querying data lakes | [`querying-data-lake`](https://github.com/aws/agent-toolkit-for-aws/tree/main/skills/specialized-skills/analytics-skills/querying-data-lake) |
 ## Agent model quirks
 
-When adapting the agent running this skill, use only the relevant [model quirk note](../../claude-collab/references/model-quirks.md). These notes do not establish which models or inference settings this AWS service supports.
+When adapting the agent running this skill, use only the relevant [model quirk note](../../orchestrate/references/model-quirks.md). These notes do not establish which models or inference settings this AWS service supports.

@@ -29,4 +29,4 @@ Inspect package manifests, scripts, configuration, callers, and recent Git histo
 
 ## Model quirks
 
-Create only the requested setup files. See [model quirks](../claude-collab/references/model-quirks.md) when tuning for a model.
+Create only the requested setup files. See [model quirks](../orchestrate/references/model-quirks.md) when tuning for a model.

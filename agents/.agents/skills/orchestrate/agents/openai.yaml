@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orchestrate"
+  short_description: "Split large work across providers, models and accounts"
+  default_prompt: "Use $orchestrate to split this work across agents on the right providers and accounts, then integrate and verify it."

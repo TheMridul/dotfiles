@@ -13,11 +13,11 @@ Track phases when the work is long enough to need it. Keep the design proportion
 
 ## Phase A: Ground the problem
 
-Read the callers, contracts, and adjacent implementation that constrain the design. Use **how** when a subsystem needs a full walkthrough. Use **why** when a historical decision affects a proposed boundary. Do not invoke either just to satisfy this phase.
+Trace every system the change touches: the callers, contracts, state owners, and adjacent implementation that constrain the design. Use **how** when a subsystem needs a full walkthrough. Use **why** when a historical decision affects a proposed boundary. Do not invoke either just to satisfy this phase.
 
 ## Phase B: Sketch
 
-Write the caller's usage first, then the smallest type and module sketch that makes it work. Compare a second structural approach when ownership, state, or compatibility could reasonably go either way. Use **arena** only when independent candidates would change the choice; compare simple alternatives in one pass.
+Write the caller's usage first, then the smallest type and module sketch that makes it work. Sketch a second, structurally different shape too, unless the change is a few signatures with one obvious owner. Pick the shape where each piece of state has one owner, each task has one supported way to do it, and callers need to know the least. Use **arena** only when independent candidates would change the choice; compare simple alternatives in one pass.
 
 When the design adds an abstraction or changes ownership, check for shallow modules, information leakage, temporal decomposition, and pass-through methods.
 
@@ -64,4 +64,4 @@ Show caller usage and the resulting interface. For larger work, include a module
 
 ## Model quirks
 
-For Astra, an optional design checkpoint must not become a default approval pause. For Sonnet 5.5, keep design and implementation within the requested scope and stop after the required validation. See [model quirks](../claude-collab/references/model-quirks.md) only when adapting the workflow for that model.
+For Astra, an optional design checkpoint must not become a default approval pause. For Sonnet 5.5, keep design and implementation within the requested scope and stop after the required validation. See [model quirks](../orchestrate/references/model-quirks.md) only when adapting the workflow for that model.
