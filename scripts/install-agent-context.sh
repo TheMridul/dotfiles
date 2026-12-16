@@ -99,22 +99,44 @@ link_if_missing "$dotfiles_root/claude/statusline.sh" "$claude_home/statusline.s
 settings_path="$claude_home/settings.json"
 [[ -e $settings_path ]] || printf '{}\n' >"$settings_path"
 jq empty "$settings_path"
+
+# Skill listing. This script owns skillOverrides: entries not listed here are
+# dropped (and printed), so a renamed or deleted skill cannot linger.
+# claude.ai-synced copies that repeat a local skill or cannot work here:
+hidden_synced="architect big-p blast-radius how no-comments obsidian-notes tdd
+  teach-me unslop visual-plan why computer-use"
+# Listed by name only, so their descriptions cost no context at startup:
+name_only="architect arena big-p collaborator-tone how mentor-mode no-comments
+  obsidian-notes orchestrate project-setup tdd why
+  omarchy-contribute omarchy-diagnose-crash omarchy-make-app omarchy-make-game
+  omarchy-make-plugin omarchy-make-theme
+  cowork-plugin-management:cowork-plugin-customizer
+  cowork-plugin-management:create-cowork-plugin dataviz artifact-design
+  artifact-diagramming artifact-capabilities update-config keybindings-help
+  code-review simplify fewer-permission-prompts claude-approvals schedule
+  claude-api run plugin-authoring init security-review
+  anthropic-skills:built-in-browser anthropic-skills:deep-research
+  anthropic-skills:docs anthropic-skills:docx anthropic-skills:import-memory
+  anthropic-skills:morning anthropic-skills:pdf anthropic-skills:pptx
+  anthropic-skills:skill-creator anthropic-skills:theme-factory
+  anthropic-skills:web-artifacts-builder anthropic-skills:xlsx"
+overrides=$(jq -n --arg hidden "$hidden_synced" --arg names "$name_only" '
+  ($hidden | splits("\\s+") | select(length > 0) | {("anthropic-skills:" + .): "off"}),
+  ($names | splits("\\s+") | select(length > 0) | {(.): "name-only"})
+  ' | jq -s add)
+dropped=$(jq -r --argjson new "$overrides" \
+  '(.skillOverrides // {}) | keys[] | select($new[.] == null)' "$settings_path")
+[[ -z $dropped ]] || printf 'Dropped stale skill override: %s\n' $dropped
+
 temporary_settings=$(mktemp "$settings_path.XXXXXX")
-jq --arg hook '$HOME/.claude/hooks/load-agent-context.sh' '
+jq --arg hook '$HOME/.claude/hooks/load-agent-context.sh' --argjson overrides "$overrides" '
   def has_context_hook:
     any(.[]?; any(.hooks[]?; .type == "command" and .command == $hook));
   .autoMemoryEnabled = false |
   .includeCoAuthoredBy = false |
   .attribution = {"commit": "", "pr": ""} |
   .env.CLAUDE_CODE_ENABLE_CFC = "1" |
-  # Skills that cannot work or repeat a local one in Claude Code here.
-  .skillOverrides = ((["architect", "big-p", "blast-radius", "how", "no-comments",
-        "obsidian-notes", "tdd", "teach-me", "unslop", "visual-plan", "why",
-        "computer-use"]
-       | map({("anthropic-skills:" + .): "off"}) | add)
-    # Rarely used: list only the name, so the description costs no context.
-    + ("architect arena big-p collaborator-tone how mentor-mode no-comments obsidian-notes omarchy-app orchestrate tdd why cowork-plugin-management:cowork-plugin-customizer cowork-plugin-management:create-cowork-plugin dataviz artifact-design artifact-diagramming artifact-capabilities update-config keybindings-help code-review simplify fewer-permission-prompts claude-approvals schedule claude-api run plugin-authoring init security-review anthropic-skills:built-in-browser anthropic-skills:deep-research anthropic-skills:docs anthropic-skills:docx anthropic-skills:import-memory anthropic-skills:morning anthropic-skills:pdf anthropic-skills:pptx anthropic-skills:skill-creator anthropic-skills:theme-factory anthropic-skills:web-artifacts-builder anthropic-skills:xlsx project-setup" | split(" ") | map({(.): "name-only"}) | add)
-    + (.skillOverrides // {})) |
+  .skillOverrides = $overrides |
   .hooks //= {} |
   .hooks.SessionStart //= [] |
   .hooks.SubagentStart //= [] |

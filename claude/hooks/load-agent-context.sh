@@ -20,32 +20,22 @@ while :; do
   dir=$(dirname "$dir")
 done
 
+# Only what ~/AGENTS.md cannot say: where it is (Claude skips it when the cwd
+# is outside ~), this machine, and this session's project. Its rules on memory
+# and layout are not repeated here.
 lines=()
 
-if [[ -f $home/AGENTS.md ]]; then
-  lines+=("Machine- and user-wide rules are at $home/AGENTS.md. Skip it if its contents are already in your context.")
-fi
+[[ -f $home/AGENTS.md ]] &&
+  lines+=("User-wide rules: $home/AGENTS.md. Read it unless it is already in your context.")
 
 machine=$home/.agents/MACHINE.md
 if [[ -f $machine ]]; then
   summary=$(sed -n 's/^description: //p' "$machine" | head -n1)
-  lines+=("This machine: ${summary:-see the card}. Full card at $machine; open it only for a machine or system task.")
+  lines+=("This machine: ${summary:-see the card}. Card: $machine, for machine or system tasks only.")
 fi
 
-if [[ -d $home/.agents ]]; then
-  lines+=("User-level agent resources are under $home/.agents/; machine-wide memories are in $home/.agents/memory/. Search MEMORY.md for the task's keywords when past decisions or machine setup matter; skip it for simple or self-contained requests.")
-fi
-
-if [[ -n $project_root ]]; then
-  lines+=("Shared project context is at $project_root/AGENTS.md. It is canonical for this project and wins over the user-wide file. Shared agent resources are under $project_root/.agents/; read only files relevant to the task.")
-  if [[ -d $project_root/.agents/memory ]]; then
-    lines+=("This project's memories are in $project_root/.agents/memory/ (index: MEMORY.md). Record new durable project facts there, never in a provider-private memory directory.")
-  else
-    lines+=("Record new durable project facts in $project_root/.agents/memory/<slug>.md and index them in MEMORY.md, never in a provider-private memory directory.")
-  fi
-fi
-
-lines+=("Do not create or rely on provider-specific project instruction files.")
+[[ -n $project_root ]] &&
+  lines+=("Project rules: $project_root/AGENTS.md, which wins over the user-wide file. Project resources and memories: $project_root/.agents/.")
 
 ((${#lines[@]})) || exit 0
 

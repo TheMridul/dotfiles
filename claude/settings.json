@@ -90,18 +90,5 @@
   "preferredNotifChannel": "notifications_disabled",
   "autoCompactEnabled": true,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
-  "skillOverrides": {
-    "anthropic-skills:architect": "off",
-    "anthropic-skills:big-p": "off",
-    "anthropic-skills:blast-radius": "off",
-    "anthropic-skills:how": "off",
-    "anthropic-skills:no-comments": "off",
-    "anthropic-skills:obsidian-notes": "off",
-    "anthropic-skills:tdd": "off",
-    "anthropic-skills:teach-me": "off",
-    "anthropic-skills:unslop": "off",
-    "anthropic-skills:visual-plan": "off",
-    "anthropic-skills:why": "off"
-  }
+  "agentPushNotifEnabled": true
 }

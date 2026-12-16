@@ -15,6 +15,26 @@ resources those rules point at.
   and servers, each linked to the memory with the detail. Keep it short and
   current; it is what an agent reads instead of probing the system.
 
+## Writing a memory
+
+One fact per file, plain Markdown, under about 2 KB, with the fact itself in the
+first paragraph so the opening lines answer a basic question:
+
+```markdown
+---
+name: <short-kebab-case-slug>
+description: <one line, used to judge relevance later>
+metadata:
+  type: user | feedback | project | reference
+---
+```
+
+Link related memories as `[[their-slug]]`. Follow a `feedback` or `project` fact
+with **Why:** and **How to apply:** lines. Write absolute dates. A long plan goes
+in `plans/<slug>.md`, with a short memory that points to it.
+
+## Privacy
+
 `memory/`, `plans/` and `MACHINE.md` are real local files, never stowed from
 the public dotfiles repository, because they carry hostnames, account names and
 hardware details. `~/.agents` is instead a private Git repository of its own
