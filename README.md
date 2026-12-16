@@ -195,7 +195,9 @@ The script:
   rules file into each installed harness;
 - links every skill, the hook and the statusline into `~/.claude`, and merges
   the hook entries and a few settings (auto memory and attribution off, Claude
-  in Chrome on) into `~/.claude/settings.json` without replacing the rest;
+  in Chrome on) into `~/.claude/settings.json` without replacing the rest. It
+  owns `skillOverrides` outright: which skills are hidden or listed by name
+  only is set in the script, and stale entries are dropped;
 - links the Claude in Chrome and Codex browser native hosts into Brave Origin's
   profile;
 - turns off Copilot's memory and co-author trailer;
