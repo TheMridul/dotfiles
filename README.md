@@ -36,11 +36,16 @@ Each top-level directory is one stow package and mirrors `$HOME`.
 | `systemd` | User services and timers |
 | `vscode` | VS Code settings and keybindings |
 
-Three directories are not stow packages:
+Four directories are not stow packages:
 
 - `agents`: shared rules (`AGENTS.md`) and skills for every coding agent.
 - `claude`: the Claude Code context hook, statusline and a reference copy of
   `settings.json`.
+- `fonts`: the Iosevka Konoha build plan and `build.sh`, which builds it and
+  installs it to `~/.local/share/fonts/IosevkaKonoha`. Select it with
+  `omarchy font set "Iosevka Konoha"`. It has no icons of its own, so Nerd
+  Font icons fall back to JetBrainsMono Nerd Font. `NERD=1` patches icons in
+  instead (needs `fontforge`). Needs the AUR `ttfautohint`.
 - `scripts`: `install-agent-context.sh` and `check-drift.sh`.
 
 ## Install
