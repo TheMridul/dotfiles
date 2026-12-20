@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "GitHub pull request work: file a PR, babysit it through CI and review bots, reply to review comments, modernize or rebase an old PR, catch up on an old thread, take over someone else's PR, or 'full send' (to merged) and 'full stop' (to merge-ready). Read only the reference for the mode asked."
+description: "GitHub pull request work: file a PR, babysit it through CI and review bots, reply to review comments, modernize or rebase an old PR, 'catch up' or 'catch me up' on an old thread, take over someone else's PR, or 'full send' (to merged) and 'full stop' (to merge-ready). Read only the reference for the mode asked."
 ---
 
 # Pull requests
@@ -12,7 +12,8 @@ Pick the mode and read only its reference.
 | "file a PR", "open a PR" | File a short, problem-first PR | [file.md](references/file.md) |
 | "babysit", "watch this PR" | Watch CI and review bots, fix real findings | [babysit.md](references/babysit.md) |
 | replying on GitHub | Any comment or review reply | [comments.md](references/comments.md) |
-| "modernize", "rebase this PR", "catch up" | Bring an old PR or thread up to date, or drop it | [modernize.md](references/modernize.md) |
+| "modernize", "rebase this PR" | Bring an old PR up to date, rework it, or drop it | [modernize.md](references/modernize.md) |
+| "catch up", "catch me up" | Decide if an old thread still matters, then drop and settle it, or modernize and summarize it | [catch-up.md](references/catch-up.md) |
 | "take over" | Finish someone else's PR, branch or thread | [takeover.md](references/takeover.md) |
 | "full send", "full stop" | End to end, to merged or to merge-ready | [full-send.md](references/full-send.md) |
 
