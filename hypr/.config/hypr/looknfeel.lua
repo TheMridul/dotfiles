@@ -28,3 +28,8 @@ hl.config({
     },
   },
 })
+
+-- Keep the cursor where it is on a workspace switch. Omarchy warps it to the
+-- focused window's centre (warp_on_change_workspace = 1), which jumps the
+-- pointer when cycling workspaces with the mouse side buttons.
+hl.config({ cursor = { warp_on_change_workspace = 0 } })

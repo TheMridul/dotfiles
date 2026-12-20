@@ -103,3 +103,9 @@ o.bind("SUPER + ALT + SLASH", "Monitor scaling down", os.getenv("HOME") .. "/.lo
 -- must send its stock Forward/Back buttons (mouse:276/275) for these to fire.
 o.bind("mouse:276", "Next workspace (mouse side button)", os.getenv("HOME") .. "/.local/bin/workspace-cycle next")
 o.bind("mouse:275", "Previous workspace (mouse side button)", os.getenv("HOME") .. "/.local/bin/workspace-cycle prev")
+-- The binds above swallow only the press. With the cursor no longer warping on
+-- a workspace switch (looknfeel.lua), the release reached the window left
+-- behind, and browsers go back/forward on release. Swallow the release too.
+for _, button in ipairs({ "mouse:276", "mouse:275" }) do
+  o.bind(button, "Swallow side button release", function() end, { release = true })
+end
