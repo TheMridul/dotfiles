@@ -1,5 +1,5 @@
 {
-  "background": "none",
+  "background": "glassy",
   "id": "omarchy.bar",
   "layout": {
     "center": [
@@ -47,7 +47,10 @@
         "pinned": []
       },
       {
-        "id": "omarchy.agents"
+        "id": "io.github.themridul.leymelody"
+      },
+      {
+        "id": "omarchy.tailscale"
       },
       {
         "id": "omarchy.microphone"
@@ -82,16 +85,16 @@
     ],
     "tray": [
       {
-        "id": "io.github.mridul.slay50-battery"
-      },
-      {
         "id": "mridul.iiitd-vpn"
       },
       {
         "id": "io.github.themridul.deadbeat"
       },
       {
-        "id": "omarchy.tailscale"
+        "id": "omarchy.agents"
+      },
+      {
+        "id": "io.github.themridul.leash"
       }
     ]
   },
