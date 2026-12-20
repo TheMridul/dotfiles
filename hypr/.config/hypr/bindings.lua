@@ -97,3 +97,9 @@ hl.unbind("SUPER + SLASH")
 o.bind("SUPER + SLASH", "Monitor scaling up", os.getenv("HOME") .. "/.local/bin/monitor-scale up")
 hl.unbind("SUPER + ALT + SLASH")
 o.bind("SUPER + ALT + SLASH", "Monitor scaling down", os.getenv("HOME") .. "/.local/bin/monitor-scale down")
+
+-- daWg Slay 50 side buttons: Forward (Key 4) and Back (Key 5) step through
+-- workspaces 1-5 plus any other occupied one, wrapping at the ends. The mouse
+-- must send its stock Forward/Back buttons (mouse:276/275) for these to fire.
+o.bind("mouse:276", "Next workspace (mouse side button)", os.getenv("HOME") .. "/.local/bin/workspace-cycle next")
+o.bind("mouse:275", "Previous workspace (mouse side button)", os.getenv("HOME") .. "/.local/bin/workspace-cycle prev")
