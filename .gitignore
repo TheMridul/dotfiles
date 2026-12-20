@@ -17,8 +17,8 @@ fish/.config/fish/fish_variables
 fish/.config/fish/conf.d/uv.env.fish
 fish/.config/fish/conf.d/rustup.fish
 
-# Keep the current desktop's themes and installed plugin sources as recovery
-# copies. Runtime state and credentials stay local.
+# Keep installed plugin sources as recovery copies. Runtime state and
+# credentials stay local.
 omarchy/.config/omarchy/legion_*.json
 omarchy/.config/omarchy/**/.git/
 omarchy/.config/omarchy/**/__pycache__/
@@ -26,4 +26,4 @@ omarchy/.config/omarchy/**/*.pyc
 omarchy/.config/omarchy/**/*.log
 omarchy/.config/omarchy/**/*.sock
 omarchy/.config/omarchy/**/*.bak
-apps/**/credentials/
+**/credentials/
