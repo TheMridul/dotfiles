@@ -1,0 +1,17 @@
+#!/bin/bash
+# Step through workspaces 1-5 plus any other occupied workspace, wrapping.
+# Usage: workspace-cycle next|prev
+dir=${1:-next}
+cur=$(hyprctl activeworkspace -j | jq '.id')
+mapfile -t ids < <(
+  { seq 1 5; hyprctl workspaces -j | jq '.[] | select(.id > 0 and .windows > 0) | .id'; } | sort -nu
+)
+for i in "${!ids[@]}"; do [[ ${ids[$i]} -eq $cur ]] && idx=$i; done
+n=${#ids[@]}
+if [[ -z $idx ]]; then
+  # Current workspace is outside the list (empty and above 5): go to its neighbour.
+  if [[ $dir == next ]]; then t=${ids[0]}; for x in "${ids[@]}"; do (( x > cur )) && { t=$x; break; }; done
+  else t=${ids[n-1]}; for (( j=n-1; j>=0; j-- )); do (( ids[j] < cur )) && { t=${ids[j]}; break; }; done; fi
+elif [[ $dir == next ]]; then t=${ids[(idx+1)%n]}
+else t=${ids[(idx-1+n)%n]}; fi
+hyprctl dispatch "hl.dsp.focus({ workspace = \"$t\" })" >/dev/null

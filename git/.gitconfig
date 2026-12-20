@@ -68,8 +68,8 @@
   date = relative
 
 [user]
-  email = 238811143+TheMridul@users.noreply.github.com
-  name = TheMridul
+	email = contact@themridul.in
+	name = TheMridul
 
 [format]
   signoff = true
@@ -88,10 +88,10 @@
 
 # GitHub auth is handled by `gh` (see below), not a generic store helper.
 [credential "https://github.com"]
-	helper =
+	helper = 
 	helper = !/usr/bin/gh auth git-credential
 [credential "https://gist.github.com"]
-	helper =
+	helper = 
 	helper = !/usr/bin/gh auth git-credential
 
 [include]

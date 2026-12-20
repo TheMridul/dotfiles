@@ -4,4 +4,4 @@ disable_tools = ["cursor-agent", "npm:@moonshot-ai/kimi-code", "amp", "muse", "p
 [settings.upgrade]
 
 [tools]
-node = "26.15.0"
+node = "26.15.1"
