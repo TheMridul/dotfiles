@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Shake the pointer to find it: the cursor grows for a moment, as on macOS and KDE.
+
+Hyprland has no such option, so this polls the cursor position over the IPC
+socket, and when the recent path is long and keeps reversing inside a small
+area, sets a big cursor with `setcursor`, then the normal one once it settles.
+`setcursor` reloads the theme (60-90 ms per call), so there is no smooth
+grow animation: one jump up, one jump down.
+
+Tuning via env: CURSOR_SHAKE_SIZE (peak px, default 72), CURSOR_SHAKE_SENSITIVITY
+(path / bounding-box-diagonal ratio, default 3.0; lower triggers more easily).
+"""
+
+import json
+import os
+import socket
+import sys
+import time
+from collections import deque
+
+THEME = os.environ.get("XCURSOR_THEME", "Bibata-Modern-Ice")
+BASE = int(os.environ.get("XCURSOR_SIZE", "24"))
+PEAK = int(os.environ.get("CURSOR_SHAKE_SIZE", "72"))
+RATIO = float(os.environ.get("CURSOR_SHAKE_SENSITIVITY", "3.0"))
+
+DEBUG = bool(os.environ.get("CURSOR_SHAKE_DEBUG"))
+
+POLL = 1 / 120
+WINDOW = 0.5          # seconds of history to judge a shake on
+MIN_PATH = 500        # px travelled inside WINDOW
+MIN_REVERSALS = 4     # horizontal or vertical direction flips inside WINDOW
+HOLD = 0.6            # stay big this long after the last shake sample
+
+
+def sock_path():
+    sig = os.environ["HYPRLAND_INSTANCE_SIGNATURE"]
+    return f"{os.environ['XDG_RUNTIME_DIR']}/hypr/{sig}/.socket.sock"
+
+
+def ipc(cmd):
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+        s.connect(SOCK)
+        s.sendall(cmd.encode())
+        chunks = []
+        while data := s.recv(4096):
+            chunks.append(data)
+    return b"".join(chunks)
+
+
+def set_size(px):
+    if DEBUG:
+        print(f"{time.monotonic():.3f} size {px}", flush=True)
+    ipc(f"setcursor {THEME} {px}")
+
+
+def reversals(values):
+    flips, last = 0, 0
+    for a, b in zip(values, values[1:]):
+        d = b - a
+        if abs(d) < 2:
+            continue
+        sign = 1 if d > 0 else -1
+        if last and sign != last:
+            flips += 1
+        last = sign
+    return flips
+
+
+def shaking(hist):
+    xs = [p[1] for p in hist]
+    ys = [p[2] for p in hist]
+    path = sum(
+        ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
+        for x1, y1, x2, y2 in zip(xs, ys, xs[1:], ys[1:])
+    )
+    if path < MIN_PATH:
+        return False
+    diag = ((max(xs) - min(xs)) ** 2 + (max(ys) - min(ys)) ** 2) ** 0.5
+    if path < RATIO * max(diag, 1):
+        return False
+    return max(reversals(xs), reversals(ys)) >= MIN_REVERSALS
+
+
+def main():
+    hist = deque()
+    big = False
+    last_shake = 0.0
+    set_size(BASE)
+    try:
+        while True:
+            now = time.monotonic()
+            pos = json.loads(ipc("j/cursorpos"))
+            if not hist or (pos["x"], pos["y"]) != hist[-1][1:]:
+                hist.append((now, pos["x"], pos["y"]))
+            while hist and now - hist[0][0] > WINDOW:
+                hist.popleft()
+
+            if len(hist) > 4 and shaking(hist):
+                last_shake = now
+            want = now - last_shake < HOLD
+            if want != big:
+                big = want
+                set_size(PEAK if big else BASE)
+            time.sleep(POLL)
+    finally:
+        try:
+            if big:
+                set_size(BASE)
+        except OSError:
+            pass
+
+
+if __name__ == "__main__":
+    try:
+        SOCK = sock_path()
+        main()
+    except KeyboardInterrupt:
+        sys.exit(0)

@@ -71,7 +71,13 @@ Enable the user services you want:
 ```fish
 systemctl --user enable --now agents-private-sync.timer aws-session.timer
 systemctl --user enable easyeffects.service webcam-tune.service
+systemctl --user enable --now cursor-shake.service
 ```
+
+`cursor-shake` enlarges the cursor while you jiggle the mouse, like macOS and
+KDE. Hyprland has no such option, so it polls the cursor over IPC. Tune it with
+`CURSOR_SHAKE_SIZE` (default 72) and `CURSOR_SHAKE_SENSITIVITY` (default 3.0,
+lower triggers sooner) in a `systemctl --user edit cursor-shake` drop-in.
 
 `read-aloud` (`Super+Alt+R`) speaks the primary selection with Kokoro-82M. The
 models are too large to track, so fetch them once:

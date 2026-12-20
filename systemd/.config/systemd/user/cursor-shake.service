@@ -1,0 +1,13 @@
+[Unit]
+Description=Enlarge the cursor while the pointer is shaken
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/cursor-shake
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
