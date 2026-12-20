@@ -3,13 +3,6 @@
 -- Omarchy's bootstrap keeps path setup out of this user config.
 dofile((os.getenv("OMARCHY_PATH") or "/usr/share/omarchy") .. "/default/hypr/bootstrap.lua")
 
--- Disable all Omarchy default bindings. Add your own in hypr/bindings.lua.
--- omarchy_default_bindings = false
---
--- Or disable only bindings for Omarchy's preinstalled apps/web apps while
--- keeping core window-manager bindings:
--- omarchy_preinstalled_bindings = false
-
 -- Load Omarchy defaults.
 -- Your own gestures replace Omarchy's defaults.
 omarchy_default_gestures = false
@@ -27,9 +20,6 @@ require("hypr.autostart")
 
 -- Toggle config flags dynamically.
 require("default.hypr.toggles")
-
--- Add any other personal Hyprland configuration below.
--- o.window("qemu", { workspace = "5" })
 
 -- VA-API decodes on the Intel iGPU, not the dGPU. Omarchy's nvidia.lua sets
 -- LIBVA_DRIVER_NAME=nvidia whenever a GSP-capable card is present, but the
@@ -83,11 +73,9 @@ local ZEN = { class = "^zen$" }
 o.window(ZEN, { tag = "-default-opacity" })
 o.window(ZEN, { opacity = "1.0 override 1.0 override 1.0 override", no_blur = false })
 
-
 -- Preserve Foot translucency when Hyprland enters fullscreen.
 local FROSTED_TERMINAL = { class = "^(foot|footclient)$" }
 o.window(FROSTED_TERMINAL, { opacity = "1.0 override 1.0 override 0.8 override" })
-
 
 -- Keep utility windows readable while revealing the blurred backdrop.
 local FROSTED_UTILITIES = { class = "^(org\\.pulseaudio\\.pavucontrol|[Pp]avucontrol)$" }
@@ -101,14 +89,12 @@ hl.layer_rule({
   ignore_alpha = 0.55,
 })
 
-
 local FROSTED_CODE = { class = "^([Cc]ode|[Cc]ode - [Ii]nsiders|com[.]microsoft[.]VSCode)$" }
 o.window(FROSTED_CODE, { tag = "-default-opacity" })
 o.window(FROSTED_CODE, {
   opacity = "0.80 override 0.80 override 1.0 override",
   no_blur = false,
 })
-
 
 hl.layer_rule({
   match = { namespace = "^omarchy-bar$" },
@@ -117,20 +103,9 @@ hl.layer_rule({
   ignore_alpha = 0.55,
 })
 
-local FROSTED_NEMO = { class = "^([Nn]emo)$" }
-o.window(FROSTED_NEMO, { tag = "-default-opacity" })
-o.window(FROSTED_NEMO, {
-  opacity = "0.80 override 0.80 override 0.80 override",
-  no_blur = false,
-})
-
 local FROSTED_T3 = { class = "^(com[.]t3tools[.]T3Code|t3code)$" }
 o.window(FROSTED_T3, { tag = "-default-opacity" })
 o.window(FROSTED_T3, {
   opacity = "0.80 override 0.80 override 0.80 override",
   no_blur = false,
 })
-
--- Windscribe draws its own fixed-size frameless window; tiling stretches it
--- and leaves the rest blank, so let it float at its own size.
-o.window({ class = "^Windscribe$" }, { float = true, center = true, border_size = 0 })

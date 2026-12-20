@@ -55,16 +55,6 @@
         "widgetSource": "../mridul.agents/Panel.qml"
       },
       {
-        "foldAfter": 0,
-        "id": "mridul.tide-host",
-        "key": "fleet",
-        "showIf": "item.alert === true",
-        "widget": {
-          "onlyWhenTrouble": true
-        },
-        "widgetSource": "../io.github.niraj-envision.fleet/BarWidget.qml"
-      },
-      {
         "id": "omarchy.media"
       },
       {

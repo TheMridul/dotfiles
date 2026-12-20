@@ -1,5 +1,5 @@
 [font]
-base-size = 11
+base-size = 12
 
 
 [menu]
@@ -8,8 +8,7 @@ background-alpha = 0.80
 border = "hyprland.active-border"
 border-alpha = 0.6
 border-width = 1
-# Selected row: soft fill, keep the text color, no blue label
-selected-text = "#C5FEF4"
+# Selected row: soft fill, no outline
 selected-background-alpha = 0.10
 selected-border-alpha = 0.0
 
@@ -30,6 +29,5 @@ background-alpha = 0.80
 border = "hyprland.active-border"
 border-alpha = 0.6
 border-width = 1
-selected-text = "#C5FEF4"
 selected-background-alpha = 0.10
 selected-border-alpha = 0.0
