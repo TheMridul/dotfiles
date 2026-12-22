@@ -36,7 +36,7 @@ Each top-level directory is one stow package and mirrors `$HOME`.
 | `systemd` | User services and timers |
 | `vscode` | VS Code settings and keybindings |
 
-Four directories are not stow packages:
+Five directories are not stow packages:
 
 - `agents`: shared rules (`AGENTS.md`) and skills for every coding agent.
 - `claude`: the Claude Code context hook, statusline and a reference copy of
@@ -46,6 +46,7 @@ Four directories are not stow packages:
   `omarchy font set "Iosevka Konoha"`. It has no icons of its own, so Nerd
   Font icons fall back to JetBrainsMono Nerd Font. `NERD=1` patches icons in
   instead (needs `fontforge`). Needs the AUR `ttfautohint`.
+- `keyd`: the system keyboard remap, copied to `/etc/keyd` (see After install).
 - `scripts`: `install-agent-context.sh` and `check-drift.sh`.
 
 ## Install
@@ -78,6 +79,19 @@ systemctl --user enable --now agents-private-sync.timer aws-session.timer
 systemctl --user enable easyeffects.service webcam-tune.service
 systemctl --user enable --now cursor-shake.service
 ```
+
+The Copilot key is Superwhisper's push-to-talk key. keyd remaps it to F19:
+
+```fish
+omarchy pkg add keyd
+sudo install -Dm644 ~/.dotfiles/keyd/default.conf /etc/keyd/default.conf
+sudo systemctl enable --now keyd
+sudo keyd reload
+superwhisper shortcuts set hold F19
+```
+
+Copy the file again after editing it. It is not a symlink because keyd runs as
+root and this repo is writable by the user.
 
 `cursor-shake` enlarges the cursor while you jiggle the mouse, like macOS and
 KDE. Hyprland has no such option, so it polls the cursor over IPC. Tune it with
