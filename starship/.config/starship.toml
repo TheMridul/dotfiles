@@ -1,35 +1,21 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-palette = "mocha"
 format = """
 $username$hostname$directory$container$git_branch$git_status$python$cmd_duration$jobs
 $character"""
 right_format = "$time"
 add_newline = true
 
-[palettes.mocha]
-base = "#1e1e2e"
-text = "#cdd6f4"
-mauve = "#cba6f7"
-blue = "#89b4fa"
-sapphire = "#74c7ec"
-green = "#a6e3a1"
-yellow = "#f9e2af"
-peach = "#fab387"
-red = "#f38ba8"
-pink = "#f5c2e7"
-lavender = "#b4befe"
-
 [username]
 show_always = true
-style_user = "bold mauve"
+style_user = "bold purple"
 style_root = "bold red"
 format = "[$user]($style)"
 
 [hostname]
 ssh_only = false
 trim_at = "."
-style = "bold mauve"
+style = "bold purple"
 format = "[@$hostname]($style)"
 
 [directory]
@@ -49,7 +35,7 @@ style = "bold green"
 format = " [$symbol $branch]($style)"
 
 [git_status]
-style = "bold peach"
+style = "bold bright-yellow"
 format = "([$all_status$ahead_behind]($style))"
 conflicted = " ⚡"
 ahead = " ⇡ ${count}"
@@ -64,22 +50,22 @@ renamed = " » ${count}"
 deleted = " × ${count}"
 
 [character]
-success_symbol = "[❯](bold mauve)[❯](bold sapphire)[❯](bold green)"
-error_symbol = "[❯](bold red)[❯](bold peach)[❯](bold yellow)"
+success_symbol = "[❯](bold purple)[❯](bold bright-blue)[❯](bold green)"
+error_symbol = "[❯](bold red)[❯](bold bright-yellow)[❯](bold yellow)"
 vimcmd_symbol = "[❮](bold green)"
 
 [cmd_duration]
 min_time = 4000
-format = " [󰥔 $duration](bold peach)"
+format = " [󰥔 $duration](bold bright-yellow)"
 
 [jobs]
 symbol = "✦"
-style = "bold pink"
+style = "bold bright-purple"
 format = " [$symbol( $number)]($style)"
 
 [time]
 disabled = false
-style = "lavender"
+style = "blue"
 format = "[󰥔 $time]($style)"
 time_format = "%H:%M"
 

@@ -13,17 +13,6 @@
     "command": "workbench.action.terminal.toggleTerminal",
     "key": "alt+i"
   },
-  // Neovim normal mode — switch editor tab
-  {
-    "command": "workbench.action.nextEditorInGroup",
-    "key": "alt+l",
-    "when": "neovim.mode == 'normal'"
-  },
-  {
-    "command": "workbench.action.previousEditorInGroup",
-    "key": "alt+h",
-    "when": "neovim.mode == 'normal'"
-  },
   // intellisense
   {
     "command": "selectNextSuggestion",
@@ -50,17 +39,6 @@
   {
     "command": "workbench.action.toggleSidebarVisibility",
     "key": "ctrl+n"
-  },
-  {
-    "command": "-workbench.action.terminal.copySelection",
-    "key": "ctrl+c",
-    "when": "editorTextFocus && neovim.mode == 'visual'"
-  },
-  {
-    "args": "<C-c>",
-    "command": "vscode-neovim.send",
-    "key": "ctrl+c",
-    "when": "editorTextFocus && neovim.mode == 'visual'"
   },
   {
     "key": "shift+enter",

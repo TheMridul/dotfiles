@@ -4,7 +4,7 @@
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 for package in */; do
   package=${package%/}
-  case $package in agents|claude|scripts) continue ;; esac
+  case $package in agents|claude|fonts|scripts) continue ;; esac
   while IFS= read -r file; do
     live=$HOME/${file#*/}
     if [[ -e $live && $(readlink -f "$live") == "$PWD/$file" ]]; then continue
