@@ -61,6 +61,11 @@ o.bind("SUPER + SHIFT + Z", "Zen Browser", { launch = "zen-browser", focus = "^(
 -- faking Ctrl+C, so it works in native Wayland windows. Press again to stop.
 o.bind("SUPER + ALT + R", "Read aloud", os.getenv("HOME") .. "/.local/bin/read-aloud")
 
+-- Push-to-talk is the Copilot key: keyd sends F19 and Superwhisper binds it.
+-- Omarchy also binds Right Alt to dictation, which broke Right Alt + arrows
+-- (back and forward in the browser).
+hl.unbind("ALT + Alt_R")
+
 -- Super+` opens T3 Code, or focuses it when it is already running.
 hl.unbind("SUPER + grave")
 -- Omarchy 4.6 binds its Quake console (default agent, Claude) by keycode on the same key.
