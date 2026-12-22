@@ -70,7 +70,7 @@ o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", [[setsid uwsm-app -- nem
 hl.unbind("SUPER + grave")
 -- Omarchy 4.6 binds its Quake console (default agent, Claude) by keycode on the same key.
 hl.unbind("SUPER + code:49")
-o.bind("SUPER + grave", "T3 Code", [[omarchy-launch-or-focus t3code "uwsm-app -- t3code"]])
+o.bind("SUPER + grave", "T3 Code (Nightly)", [[omarchy-launch-or-focus t3code "uwsm-app -- t3code-nightly"]])
 
 -- Tide bar: the network, audio, power, Bluetooth and display panels live
 -- inside the vitals pill, where `shell toggle` cannot find them. Their own IPC

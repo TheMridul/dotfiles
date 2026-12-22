@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "glassy",
+    "background": "none",
     "id": "omarchy.bar",
     "layout": {
       "center": [
@@ -40,12 +40,11 @@
       ],
       "right": [
         {
-          "hidden": [
-            "chrome_status_icon_1",
-            "superwhisper"
-          ],
           "id": "omarchy.tray",
-          "pinned": []
+          "pinned": [],
+          "hidden": [
+            "chrome_status_icon_1"
+          ]
         },
         {
           "id": "io.github.themridul.leymelody"

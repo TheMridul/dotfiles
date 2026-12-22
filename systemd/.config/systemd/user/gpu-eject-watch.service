@@ -1,0 +1,13 @@
+[Unit]
+Description=Log RTX 4050 power changes and PCI driver events
+
+[Service]
+ExecStart=%h/.local/bin/gpu-eject-watch
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_NETLINK
+StandardOutput=journal
+
+[Install]
+WantedBy=default.target
