@@ -117,10 +117,14 @@ bar-profile refresh-clones   # after an Omarchy update
 
 **Tide** is three floating pills built from the `mridul.tide-*` plugins.
 **Omarchy** is the stock bar with personal widgets. **Classic** is the older
-full layout. `mridul.network`, `audio`, `power`, `bluetooth`, `tailscale` and
-`agents` are clones of stock widgets that Tide needs to host; `refresh-clones`
-re-copies them after an update and keeps the old ones in
-`~/.config/omarchy/plugins-retired/`.
+full layout. Both use `mridul.monitor` with the same 1.5× scale preset as
+the `monitor-scale` shortcuts.
+
+After an Omarchy update, `bar-profile refresh-clones` updates the display
+panel, keeps the 1.5× preset and refreshes Tide's audio, power, Bluetooth,
+Tailscale and agents widgets. It saves the old copies in
+`~/.config/omarchy/plugins-retired/`. Merge changes to `mridul.network` by
+hand to keep the hotspot controls.
 
 ## Agent context
 

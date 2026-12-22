@@ -2,20 +2,17 @@
   # The global ignore list is ~/.config/git/ignore, git's default path. It was
   # ~/.gitignore, but stow never links a .gitignore, so that file never arrived.
   editor = nvim
-  ignorecase = false
 
-[push]
-  default = simple
-
-[color]
-  ui = auto
+# Drop remote-tracking branches whose remote branch is gone.
+[fetch]
+  prune = true
 
 [alias]
   # Interactive add using fzf
   a = "!f() { \
-    changes=$(git status --short); \
-    [ -z \"$changes\" ] && echo \"No changes to add.\" && return; \
-    echo \"$changes\" | fzf -m | awk '{print $2}' | xargs -r git add; \
+    list() { git ls-files -z --modified --others --exclude-standard --deduplicate; }; \
+    [ -z \"$(list | tr -d '\\0')\" ] && echo \"No changes to add.\" && return; \
+    list | fzf -m --read0 --print0 --preview 'git diff --color=always -- {}' | xargs -0 -r git add --; \
   }; f"
 
   # Push/pull current branch
@@ -53,6 +50,7 @@
 # -ancestor/-merge flags, which nvim rejects.
 [merge]
   tool = nvimdiff
+  conflictStyle = zdiff3
 
 [diff]
   tool = nvimdiff
@@ -77,9 +75,8 @@
 [gpg]
   format = ssh
 
-# Commit signing is off until an SSH signing key exists on this machine.
-# Generate one (ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519), add it as a
-# "Signing Key" on GitHub, then set [user] signingkey and gpgsign = true.
+# Commit signing is off. To turn it on, add ~/.ssh/id_ed25519.pub on GitHub as a
+# "Signing Key", then set [user] signingkey to that file and gpgsign = true.
 [commit]
   gpgsign = false
 
