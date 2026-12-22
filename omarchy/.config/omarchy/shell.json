@@ -40,11 +40,11 @@
       ],
       "right": [
         {
-          "id": "omarchy.tray",
-          "pinned": [],
           "hidden": [
             "chrome_status_icon_1"
-          ]
+          ],
+          "id": "omarchy.tray",
+          "pinned": []
         },
         {
           "id": "io.github.themridul.leymelody"
