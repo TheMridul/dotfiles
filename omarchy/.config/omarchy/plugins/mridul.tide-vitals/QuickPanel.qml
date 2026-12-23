@@ -117,7 +117,7 @@ Panel {
   Process {
     id: mouseWatcher
     running: true
-    command: [Quickshell.env("HOME") + "/.local/bin/slay50-battery-watch"]
+    command: [Quickshell.env("HOME") + "/.local/bin/leash-watch"]
     onExited: { root.mousePercent = -1; mouseRestart.restart() }
     stdout: SplitParser {
       onRead: function(line) {

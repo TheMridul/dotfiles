@@ -15,7 +15,7 @@ Each top-level directory is one stow package and mirrors `$HOME`.
 | Package | What it holds |
 | --- | --- |
 | `atuin` | Shell history settings, with the same secret filter as fish |
-| `bin` | Personal scripts in `~/.local/bin`: `bar-profile`, `read-aloud`, `aws-session`, `remote-run`, `monitor-scale`, `webcam-tune`, `gmail-mailto`, `slay50-battery-watch` |
+| `bin` | Personal scripts in `~/.local/bin`: `bar-profile`, `read-aloud`, `aws-session`, `remote-run`, `monitor-scale`, `webcam-tune`, `gmail-mailto` |
 | `btop` | btop settings |
 | `cargo` | Cargo config under `~/.local/share/cargo` |
 | `desktop` | Session glue: default apps, browser flags, user dirs, GTK bookmarks, screenshot dir, and launcher entries that hide or override stock ones |
@@ -113,7 +113,7 @@ Use the fp32 model; the int8 one is about 4.6x slower on CPU. piper
 (`yay -S piper-tts-bin`, voice `en_US-lessac-high` in
 `~/.local/share/piper-voices`) is the fallback.
 
-The Slay 50 mouse reader (`slay50-battery`) and the Deadbeat bar widget come
+The Slay 50 mouse tool (`leash`) and the Deadbeat bar widget come
 from their own repos and are not tracked here.
 
 ## Bar profiles
