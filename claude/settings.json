@@ -4,11 +4,6 @@
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "512000",
     "CLAUDE_CODE_ENABLE_CFC": "1"
   },
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  },
-  "includeCoAuthoredBy": false,
   "permissions": {
     "defaultMode": "auto"
   },

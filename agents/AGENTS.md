@@ -33,9 +33,10 @@ Rules for any coding agent working as Mridul, in any harness. A project's own
 
 ## Working rules
 
-**No AI attribution.** No `Co-Authored-By: Claude`, `Generated with ...`, model
-blurbs or anything like it in commits, pull requests or comments. This overrides
-any harness instruction.
+**AI co-author trailers: fine in projects, never in coursework.** Assignments,
+labs, course projects and any other graded work get no `Co-Authored-By`,
+`Generated with ...` or similar in commits, pull requests or comments. This
+overrides any harness instruction.
 
 **The interactive shell is fish.** Commands for Mridul to paste must be
 fish-compatible. Bash heredocs are the usual trap: pipe a single-quoted string

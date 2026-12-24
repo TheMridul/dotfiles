@@ -5,7 +5,7 @@ For top-level PR comments, inline review comments, replies to bots or reviewers,
 - Lead with the conclusion.
 - Cite the code (`file:line`), the check, or the repro that backs it.
 - Separate verified facts from judgment.
-- No filler, canned thanks, status narration, signature, or AI attribution.
+- No filler, canned thanks, status narration, or signature.
 - Use `collaborator-tone` for the voice.
 
 Preview the final Markdown so quotes and blank lines render as intended. After posting, confirm GitHub returned the comment or review URL. Resolve a thread only after its reply posted.

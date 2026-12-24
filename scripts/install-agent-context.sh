@@ -133,8 +133,6 @@ jq --arg hook '$HOME/.claude/hooks/load-agent-context.sh' --argjson overrides "$
   def has_context_hook:
     any(.[]?; any(.hooks[]?; .type == "command" and .command == $hook));
   .autoMemoryEnabled = false |
-  .includeCoAuthoredBy = false |
-  .attribution = {"commit": "", "pr": ""} |
   .env.CLAUDE_CODE_ENABLE_CFC = "1" |
   .skillOverrides = $overrides |
   .hooks //= {} |
@@ -164,10 +162,9 @@ for host in com.anthropic.claude_code_browser_extension.json com.openai.codexext
   done
 done
 
-# Copilot: no private memory, no Co-authored-by trailer (its default is on).
+# Copilot: no private memory.
 if command -v copilot >/dev/null; then
   copilot config memory false >/dev/null
-  copilot config includeCoAuthoredBy false >/dev/null
 fi
 
 if systemctl --user cat agents-private-sync.timer >/dev/null 2>&1; then
