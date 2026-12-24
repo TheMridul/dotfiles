@@ -19,7 +19,6 @@ Pick the mode and read only its reference.
 
 Rules for every mode:
 
-- No AI attribution anywhere: no model or harness blurb in titles, descriptions, commits or comments (`~/AGENTS.md`).
 - Merge `dhanly-in` PRs from inside the repo with `gh pr merge <n> --author-email "$(git config user.email)"`, never a harness merge tool. Merge only when asked, or under full send.
 - Check titles, descriptions, comments and attachments for secrets and private details before posting.
 - Prove every change before pushing it. Keep a permanent test only if it clears the repo's testing bar; otherwise say `Tests kept: none` and show the proof.
