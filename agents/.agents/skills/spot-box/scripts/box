@@ -1,0 +1,109 @@
+#!/bin/bash
+# box: a throwaway AWS spot machine for heavy work. Usage and rules: ../SKILL.md
+set -euo pipefail
+HERE=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+NAME=${BOX_NAME:-default}; D=${XDG_STATE_HOME:-$HOME/.local/state}/spot-box/$NAME; TAG=spot-box-$NAME
+export AWS_PAGER=
+die() { echo "box: $*" >&2; exit 1; }
+save() { printf '%s=%q\n' "$1" "$2" >> "$D/state"; printf -v "$1" %s "$2"; }
+load() { [ -f "$D/state" ] || die "no box named $NAME. Start one with: box up --budget 5"; . "$D/state"; export AWS_DEFAULT_REGION=$REGION; }
+sshb() { ssh -F "$D/ssh_config" box "$@"; }
+myip() { curl -fsS -4 -m 8 https://checkip.amazonaws.com; }
+calc() { awk "BEGIN{printf \"%.3f\", $1}"; }
+# "gone" only when AWS says so: an expired sign-in must not look like a machine that is gone.
+inst() {
+  local o; if o=$(aws ec2 describe-instances --instance-ids "$ID" --query "Reservations[0].Instances[0].$1" --output text 2>&1); then echo "$o"
+  elif [[ $o == *InvalidInstanceID.NotFound* ]]; then echo gone; else echo unknown; fi
+}
+signed_in() { aws sts get-caller-identity >/dev/null 2>&1 || die "AWS does not accept your sign-in (run: aws login). $NAME may still be running and costing money. To end it without AWS: ssh -F $D/ssh_config box sudo poweroff (it deletes itself on shutdown)"; }
+
+up() {
+  local TYPE=c8g.4xlarge HOURS=6 BUDGET= DISK=60 IDLE=60 GO= NODE= POSTGRES= PACKAGES= PGARGS= DRY=; REGION=${AWS_REGION:-ap-south-1}
+  while [ $# -gt 0 ]; do case $1 in
+    --type) TYPE=$2;; --hours) HOURS=$2;; --budget) BUDGET=$2;; --disk) DISK=$2;; --idle) IDLE=$2;; --region) REGION=$2;;
+    --go) GO=$2;; --node) NODE=$2;; --postgres) POSTGRES=$2;; --pg-args) PGARGS=$2;; --packages) PACKAGES=$2;; --dry-run) DRY=1; shift; continue;;
+    *) die "unknown option $1";; esac; shift 2; done
+  [ -n "$BUDGET" ] || die "give the most this box may cost in USD: --budget 5"
+  [ ! -f "$D/state" ] || die "$NAME already exists. Use 'box status', 'box down', or another BOX_NAME."
+  export AWS_DEFAULT_REGION=$REGION
+  local arch prices price max worst; arch=$(aws ec2 describe-instance-types --instance-types "$TYPE" --query 'InstanceTypes[0].ProcessorInfo.SupportedArchitectures[0]' --output text)
+  prices=$(aws ec2 describe-spot-price-history --start-time "$(date -u +%FT%TZ)" --product-descriptions Linux/UNIX --instance-types "$TYPE" --query 'SpotPriceHistory[].[SpotPrice,AvailabilityZone]' --output text | sort -n | awk '!s[$2]++')
+  [ -n "$prices" ] || die "no spot price for $TYPE in $REGION"
+  price=$(head -1 <<<"$prices" | cut -f1); max=$(calc "$price*1.3")
+  worst=$(calc "$HOURS*($max+0.005+$DISK*0.0912/730)")   # machine at its highest bid, public address, disk
+  echo "$TYPE ($arch) in $REGION: \$$price an hour now, never above \$$max. At most \$$worst for $HOURS hours; budget \$$BUDGET."
+  [ "$(calc "$worst<=$BUDGET")" = 1.000 ] || die "that can pass the budget. Lower --hours or pick a smaller --type."
+  [ -z "$DRY" ] || return 0
+  mkdir -p -m 700 "$D"; : > "$D/state"; ssh-keygen -q -t ed25519 -N '' -C "$TAG" -f "$D/key" <<<y >/dev/null
+  save REGION "$REGION"; save TYPE "$TYPE"; save PRICE "$price"; save MAX "$max"; save HOURS "$HOURS"; save DISK "$DISK"; save POSTGRES "$POSTGRES"; save PGARGS "$PGARGS"; save START "$(date +%s)"
+  trap 'echo "box: setup failed, removing what was made" >&2; down || true' ERR
+  local t="{Key=Name,Value=$TAG},{Key=Purpose,Value=temporary-spot-box},{Key=EndsBy,Value=$(date -u -d "+$HOURS hours" +%FT%HZ)}" ami rt az rest
+  spec() { echo "ResourceType=$1,Tags=[$t]"; }
+  ami=$(aws ssm get-parameter --name "/aws/service/canonical/ubuntu/server/24.04/stable/current/${arch/x86_64/amd64}/hvm/ebs-gp3/ami-id" --query Parameter.Value --output text)
+  save VPC "$(aws ec2 create-vpc --cidr-block 10.77.0.0/24 --tag-specifications "$(spec vpc)" --query Vpc.VpcId --output text)"
+  save IGW "$(aws ec2 create-internet-gateway --tag-specifications "$(spec internet-gateway)" --query InternetGateway.InternetGatewayId --output text)"
+  aws ec2 attach-internet-gateway --internet-gateway-id "$IGW" --vpc-id "$VPC"
+  rt=$(aws ec2 describe-route-tables --filters "Name=vpc-id,Values=$VPC" --query 'RouteTables[0].RouteTableId' --output text)
+  aws ec2 create-route --route-table-id "$rt" --destination-cidr-block 0.0.0.0/0 --gateway-id "$IGW" >/dev/null
+  save SG "$(aws ec2 create-security-group --group-name "$TAG" --description "SSH from one address only" --vpc-id "$VPC" --tag-specifications "$(spec security-group)" --query GroupId --output text)"
+  aws ec2 authorize-security-group-ingress --group-id "$SG" --protocol tcp --port 22 --cidr "$(myip)/32" >/dev/null
+  aws ec2 import-key-pair --key-name "$TAG" --public-key-material "fileb://$D/key.pub" --tag-specifications "$(spec key-pair)" >/dev/null; save KEY "$TAG"
+  sed -e "s/@MINUTES@/$(calc "$HOURS*60" | cut -d. -f1)/; s/@IDLE@/$IDLE/g; s/@GO@/$GO/g; s/@NODE@/$NODE/g; s/@POSTGRES@/$POSTGRES/g; s/@PACKAGES@/$PACKAGES/g" "$HERE/user-data.sh" > "$D/user-data.sh"
+  ID=; local n=0 sub out; while read -r _ az; do
+    sub=$(aws ec2 create-subnet --vpc-id "$VPC" --cidr-block "10.77.0.$((n*64))/26" --availability-zone "$az" --tag-specifications "$(spec subnet)" --query Subnet.SubnetId --output text); save "SUB$n" "$sub"; n=$((n+1))
+    if out=$(aws ec2 run-instances --image-id "$ami" --instance-type "$TYPE" --key-name "$TAG" \
+      --instance-market-options "MarketType=spot,SpotOptions={MaxPrice=$max,SpotInstanceType=one-time,InstanceInterruptionBehavior=terminate}" \
+      --instance-initiated-shutdown-behavior terminate --metadata-options HttpTokens=required,HttpPutResponseHopLimit=1 \
+      --network-interfaces "DeviceIndex=0,SubnetId=$sub,Groups=$SG,AssociatePublicIpAddress=true,DeleteOnTermination=true" \
+      --block-device-mappings "DeviceName=/dev/sda1,Ebs={VolumeSize=$DISK,VolumeType=gp3,DeleteOnTermination=true,Encrypted=true}" \
+      --user-data "file://$D/user-data.sh" --tag-specifications "$(spec instance)" "$(spec volume)" --query 'Instances[0].InstanceId' --output text 2>&1); then save ID "$out"; break; fi
+    echo "box: $az refused: $(sed 's/.*(\(.*\)).*/\1/' <<<"$out" | tail -1)" >&2; [ $n -lt 4 ] || break
+  done <<<"$prices"
+  [ -n "$ID" ] || { down; die "no zone had room for $TYPE. Try another --type."; }
+  aws ec2 wait instance-running --instance-ids "$ID"; save HOST "$(inst PublicIpAddress)"
+  printf 'Host box\n  HostName %s\n  User ubuntu\n  IdentityFile %s/key\n  IdentitiesOnly yes\n  StrictHostKeyChecking accept-new\n  UserKnownHostsFile %s/known_hosts\n  ServerAliveInterval 20\n  ConnectTimeout 8\n  LogLevel ERROR\n  ControlMaster auto\n  ControlPath %s/cm\n  ControlPersist 10m\n' "$HOST" "$D" "$D" "$D" > "$D/ssh_config"
+  trap - ERR
+  local ok=; for _ in $(seq 60); do sshb test -f /work/ready 2>/dev/null && { ok=1; break; }; sleep 5; done
+  [ -n "$ok" ] || die "started, but setup is not finished after 5 minutes. Look: box ssh tail /var/log/cloud-init-output.log"
+  scp -q -F "$D/ssh_config" "$HERE/remote.sh" box:/work/remote.sh
+  echo "Ready: $(sshb 'echo "$(nproc) CPUs, $(free -g | awk "/Mem/{print \$2}") GB"'). Run something: $HERE/box run '<command>'"
+}
+
+run() {
+  load; [ $# -gt 0 ] || die "usage: box run '<command>'"
+  local root sub n e= v; root=$(git rev-parse --show-toplevel) || die "run this inside a git worktree"; sub=$(git rev-parse --show-prefix); n=$(basename "$root" | tr -c 'A-Za-z0-9\n' - | tr A-Z a-z)
+  local cm="ControlPath=$D/cm-$(cksum <<<"$n" | cut -d' ' -f1)"   # one connection per worktree
+  ( flock 7; rsync -az --delete --filter=':- .gitignore' --exclude=/.git --exclude=node_modules --exclude=.next --exclude='.env*' -e "ssh -F $D/ssh_config -o $cm" "$root/" "box:/work/$n/" ) 7>"$D/sync-$n.lock" || { echo "box: copy failed. Is it still there? box status" >&2; exit 98; }
+  for v in ALONE DB_NAME GOMAXPROCS PGCPUS PGFSYNC POSTGRES PGARGS TZ; do [ -z "${!v:-}" ] || e+="$v=$(printf %q "${!v}") "; done
+  exec ssh -F "$D/ssh_config" -o "$cm" box "TZ=$(timedatectl show -p Timezone --value 2>/dev/null || echo UTC) $e bash /work/remote.sh $(printf %q "$n") $(printf %q "$sub") $(printf %q "$*")" </dev/null
+}
+
+status() {
+  load; signed_in; local s h; s=$(inst State.Name); h=$(calc "($(date +%s)-$START)/3600")
+  echo "$NAME: $TYPE in $REGION, $s, $h of $HOURS hours, about \$$(calc "$h*($PRICE+0.005+$DISK*0.0912/730)") so far"
+  if [ "$s" = running ]; then sshb 'uptime; free -g | sed -n 2p; ls -d /work/*/ 2>/dev/null | wc -l | sed "s/$/ worktrees copied/"' || echo "Cannot reach it. If your network changed: box allow"
+  else echo "The machine is gone. Clear its network with: box down"; fi
+}
+
+allow() { load; aws ec2 authorize-security-group-ingress --group-id "$SG" --protocol tcp --port 22 --cidr "$(myip)/32" >/dev/null && echo "this network may connect now"; }
+
+down() {
+  load; signed_in; local v
+  local c; for c in "$D"/cm*; do [ -S "$c" ] && ssh -F "$D/ssh_config" -o "ControlPath=$c" -O exit box >/dev/null 2>&1 || true; done
+  if [ -n "${ID:-}" ]; then aws ec2 terminate-instances --instance-ids "$ID" >/dev/null 2>&1 || true; case $(inst State.Name) in terminated|gone|None) ;; *) aws ec2 wait instance-terminated --instance-ids "$ID" 2>/dev/null || true;; esac; fi
+  [ -z "${SG:-}" ] || aws ec2 delete-security-group --group-id "$SG" >/dev/null 2>&1 || true
+  for v in SUB SUB0 SUB1 SUB2 SUB3; do [ -z "${!v:-}" ] || aws ec2 delete-subnet --subnet-id "${!v}" >/dev/null 2>&1 || true; done
+  if [ -n "${IGW:-}" ]; then aws ec2 detach-internet-gateway --internet-gateway-id "$IGW" --vpc-id "$VPC" >/dev/null 2>&1 || true; aws ec2 delete-internet-gateway --internet-gateway-id "$IGW" >/dev/null 2>&1 || true; fi
+  [ -z "${VPC:-}" ] || aws ec2 delete-vpc --vpc-id "$VPC" >/dev/null 2>&1 || true
+  [ -z "${KEY:-}" ] || aws ec2 delete-key-pair --key-name "$KEY" >/dev/null 2>&1 || true
+  local left=; [ -z "${ID:-}" ] || case $(inst State.Name) in terminated|gone|None) ;; *) left+=" machine $ID";; esac
+  [ -z "${VPC:-}" ] || ! aws ec2 describe-vpcs --vpc-ids "$VPC" >/dev/null 2>&1 || left+=" network $VPC"
+  [ -z "$left" ] || die "still there:$left. Run 'box down' again; state kept in $D"
+  echo "$NAME is gone: machine, disk, network and key. About \$$(calc "($(date +%s)-$START)/3600*($PRICE+0.005+$DISK*0.0912/730)") spent if it ran until now."
+  rm -rf "$D"
+}
+
+list() { local d; for d in "$(dirname "$D")"/*/state; do [ -f "$d" ] && (BOX_NAME=$(basename "$(dirname "$d")") "$0" status | head -1); done; true; }
+
+c=${1:-}; [ $# -eq 0 ] || shift
+case $c in up|run|status|allow|down|list) "$c" "$@";; ssh) load; exec ssh -F "$D/ssh_config" box "$@";; get) load; exec scp -r -F "$D/ssh_config" "box:$1" "${2:-.}";; *) echo "box up|run|status|ssh|get|allow|list|down   (see $(dirname "$HERE")/SKILL.md)"; exit 2;; esac
