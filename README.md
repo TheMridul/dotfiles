@@ -15,7 +15,7 @@ Each top-level directory is one stow package and mirrors `$HOME`.
 | Package | What it holds |
 | --- | --- |
 | `atuin` | Shell history settings, with the same secret filter as fish |
-| `bin` | Personal scripts in `~/.local/bin`: `bar-profile`, `read-aloud`, `aws-session`, `remote-run`, `monitor-scale`, `webcam-tune`, `gmail-mailto` |
+| `bin` | Personal scripts in `~/.local/bin`: `bar-profile`, `read-aloud` (with `kokoro-say`), `aws-session`, `remote-run`, `monitor-scale`, `workspace-cycle`, `window-transparency-toggle`, `cursor-shake`, `gpu-eject-watch`, `webcam-tune`, `gmail-mailto` |
 | `btop` | btop settings |
 | `cargo` | Cargo config under `~/.local/share/cargo` |
 | `desktop` | Session glue: default apps, browser flags, user dirs, GTK bookmarks, screenshot dir, and launcher entries that hide or override stock ones |
@@ -78,6 +78,7 @@ Enable the user services you want:
 systemctl --user enable --now agents-private-sync.timer aws-session.timer
 systemctl --user enable easyeffects.service webcam-tune.service
 systemctl --user enable --now cursor-shake.service
+systemctl --user enable --now gpu-eject-watch.service   # only for the RTX 4050 at PCI 01:00.0
 ```
 
 The Copilot key is Superwhisper's push-to-talk key. keyd remaps it to F19:
@@ -113,8 +114,8 @@ Use the fp32 model; the int8 one is about 4.6x slower on CPU. piper
 (`yay -S piper-tts-bin`, voice `en_US-lessac-high` in
 `~/.local/share/piper-voices`) is the fallback.
 
-The Slay 50 mouse tool (`leash`) and the Deadbeat bar widget come
-from their own repos and are not tracked here.
+The Slay 50 mouse tool (`leash`) and the Deadbeat and LeyMelody bar widgets
+come from their own repos and are not tracked here.
 
 ## Bar profiles
 
@@ -131,8 +132,8 @@ bar-profile refresh-clones   # after an Omarchy update
 
 **Tide** is three floating pills built from the `mridul.tide-*` plugins.
 **Omarchy** is the stock bar with personal widgets. **Classic** is the older
-full layout. Both use `mridul.monitor` with the same 1.5× scale preset as
-the `monitor-scale` shortcuts.
+full layout. Omarchy and Classic use `mridul.monitor` with the same 1.5× scale
+preset as the `monitor-scale` shortcuts.
 
 After an Omarchy update, `bar-profile refresh-clones` updates the display
 panel, keeps the 1.5× preset and refreshes Tide's audio, power, Bluetooth,
@@ -147,8 +148,8 @@ same rules and skills, all through symlinks:
 
 - `~/AGENTS.md` comes from `agents/AGENTS.md`; `~/.agents/skills` and
   `~/.agents/README.md` come from `agents/.agents/`.
-- Codex, opencode, Copilot and Gemini read the rules at their own paths, each a
-  link to `~/AGENTS.md`. Claude Code gets one link per skill in
+- Codex, opencode, Copilot and Antigravity (`~/.gemini`) read the rules at
+  their own paths, each a link to `~/AGENTS.md`. Claude Code gets one link per skill in
   `~/.claude/skills` and a hook that loads both rule layers.
 - It merges a few settings into `~/.claude/settings.json` and owns
   `skillOverrides` there.

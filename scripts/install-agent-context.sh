@@ -28,7 +28,7 @@ link_if_missing() {
   ln -s "$source" "$target"
 }
 
-# Shared layer. ~/.agents is a private repo holding memory/ and MACHINE.md;
+# Shared layer. ~/.agents is a private repo holding memory/, plans/ and MACHINE.md;
 # on a fresh machine, check it out before linking the public parts in. A run
 # whose fetch failed leaves an empty repo behind, so retry until there is a
 # commit rather than until .git exists.
