@@ -18,15 +18,20 @@ inst() {
 signed_in() { aws sts get-caller-identity >/dev/null 2>&1 || die "AWS does not accept your sign-in (run: aws login). $NAME may still be running and costing money. To end it without AWS: ssh -F $D/ssh_config box sudo poweroff (it deletes itself on shutdown)"; }
 
 up() {
-  local TYPE=c8g.4xlarge HOURS=6 BUDGET= DISK=60 IDLE=60 GO= NODE= POSTGRES= PACKAGES= PGARGS= DRY=; REGION=${AWS_REGION:-ap-south-1}
+  local TYPE= ARCH= HOURS=6 BUDGET= DISK=60 IDLE=60 GO= NODE= POSTGRES= PACKAGES= PGARGS= DRY=; REGION=${AWS_REGION:-ap-south-1}
   while [ $# -gt 0 ]; do case $1 in
-    --type) TYPE=$2;; --hours) HOURS=$2;; --budget) BUDGET=$2;; --disk) DISK=$2;; --idle) IDLE=$2;; --region) REGION=$2;;
+    --arch) ARCH=$2;; --type) TYPE=$2;; --hours) HOURS=$2;; --budget) BUDGET=$2;; --disk) DISK=$2;; --idle) IDLE=$2;; --region) REGION=$2;;
     --go) GO=$2;; --node) NODE=$2;; --postgres) POSTGRES=$2;; --pg-args) PGARGS=$2;; --packages) PACKAGES=$2;; --dry-run) DRY=1; shift; continue;;
     *) die "unknown option $1";; esac; shift 2; done
+  case $ARCH in ''|arm64|amd64) ;; arm|aarch64|graviton) ARCH=arm64;; x86|x86_64|x64) ARCH=amd64;; *) die "--arch is arm64 or amd64, not $ARCH";; esac
+  [ -n "$TYPE" ] || case $ARCH in amd64) TYPE=c6a.4xlarge;; *) TYPE=c8g.4xlarge;; esac
   [ -n "$BUDGET" ] || die "give the most this box may cost in USD: --budget 5"
   [ ! -f "$D/state" ] || die "$NAME already exists. Use 'box status', 'box down', or another BOX_NAME."
   export AWS_DEFAULT_REGION=$REGION
-  local arch prices price max worst; arch=$(aws ec2 describe-instance-types --instance-types "$TYPE" --query 'InstanceTypes[0].ProcessorInfo.SupportedArchitectures[0]' --output text)
+  local arch prices price max worst; arch=$(aws ec2 describe-instance-types --instance-types "$TYPE" --query 'InstanceTypes[0].ProcessorInfo.SupportedArchitectures' --output text)
+  case $arch in *arm64*) arch=arm64;; *x86_64*) arch=amd64;; *) die "$TYPE is neither arm64 nor amd64 in $REGION";; esac
+  [ -z "$ARCH" ] || [ "$ARCH" = "$arch" ] || die "$TYPE is $arch, not $ARCH. Drop --arch or pick another --type."
+  ARCH=$arch
   prices=$(aws ec2 describe-spot-price-history --start-time "$(date -u +%FT%TZ)" --product-descriptions Linux/UNIX --instance-types "$TYPE" --query 'SpotPriceHistory[].[SpotPrice,AvailabilityZone]' --output text | sort -n | awk '!s[$2]++')
   [ -n "$prices" ] || die "no spot price for $TYPE in $REGION"
   price=$(head -1 <<<"$prices" | cut -f1); max=$(calc "$price*1.3")
@@ -35,11 +40,11 @@ up() {
   [ "$(calc "$worst<=$BUDGET")" = 1.000 ] || die "that can pass the budget. Lower --hours or pick a smaller --type."
   [ -z "$DRY" ] || return 0
   mkdir -p -m 700 "$D"; : > "$D/state"; ssh-keygen -q -t ed25519 -N '' -C "$TAG" -f "$D/key" <<<y >/dev/null
-  save REGION "$REGION"; save TYPE "$TYPE"; save PRICE "$price"; save MAX "$max"; save HOURS "$HOURS"; save DISK "$DISK"; save POSTGRES "$POSTGRES"; save PGARGS "$PGARGS"; save START "$(date +%s)"
+  save REGION "$REGION"; save TYPE "$TYPE"; save ARCH "$ARCH"; save PRICE "$price"; save MAX "$max"; save HOURS "$HOURS"; save DISK "$DISK"; save POSTGRES "$POSTGRES"; save PGARGS "$PGARGS"; save START "$(date +%s)"
   trap 'echo "box: setup failed, removing what was made" >&2; down || true' ERR
   local t="{Key=Name,Value=$TAG},{Key=Purpose,Value=temporary-spot-box},{Key=EndsBy,Value=$(date -u -d "+$HOURS hours" +%FT%HZ)}" ami rt az rest
   spec() { echo "ResourceType=$1,Tags=[$t]"; }
-  ami=$(aws ssm get-parameter --name "/aws/service/canonical/ubuntu/server/24.04/stable/current/${arch/x86_64/amd64}/hvm/ebs-gp3/ami-id" --query Parameter.Value --output text)
+  ami=$(aws ssm get-parameter --name "/aws/service/canonical/ubuntu/server/24.04/stable/current/$ARCH/hvm/ebs-gp3/ami-id" --query Parameter.Value --output text)
   save VPC "$(aws ec2 create-vpc --cidr-block 10.77.0.0/24 --tag-specifications "$(spec vpc)" --query Vpc.VpcId --output text)"
   save IGW "$(aws ec2 create-internet-gateway --tag-specifications "$(spec internet-gateway)" --query InternetGateway.InternetGatewayId --output text)"
   aws ec2 attach-internet-gateway --internet-gateway-id "$IGW" --vpc-id "$VPC"
@@ -80,7 +85,7 @@ run() {
 
 status() {
   load; signed_in; local s h; s=$(inst State.Name); h=$(calc "($(date +%s)-$START)/3600")
-  echo "$NAME: $TYPE in $REGION, $s, $h of $HOURS hours, about \$$(calc "$h*($PRICE+0.005+$DISK*0.0912/730)") so far"
+  echo "$NAME: $TYPE${ARCH:+ ($ARCH)} in $REGION, $s, $h of $HOURS hours, about \$$(calc "$h*($PRICE+0.005+$DISK*0.0912/730)") so far"
   if [ "$s" = running ]; then sshb 'uptime; free -g | sed -n 2p; ls -d /work/*/ 2>/dev/null | wc -l | sed "s/$/ worktrees copied/"' || echo "Cannot reach it. If your network changed: box allow"
   else echo "The machine is gone. Clear its network with: box down"; fi
 }

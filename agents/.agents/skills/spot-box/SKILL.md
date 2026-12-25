@@ -30,7 +30,8 @@ The tool is `scripts/box` in this folder:
 
 `up` refuses when the worst case (every hour at the highest bid) passes
 `--budget`. The guard covers one box: with several, split the budget yourself.
-Other options: `--type` (default `c8g.4xlarge`), `--disk` GB (60), `--idle`
+Other options: `--arch` (`arm64`, the default, or `amd64`), `--type` (picks an
+exact machine and its CPU kind with it), `--disk` GB (60), `--idle`
 minutes (60), `--region` (`ap-south-1`), `--packages "a b"`, `--pg-args "-c jit=off"`.
 `BOX_NAME=x` in front keeps a second box apart. `$box list` shows all of them.
 
@@ -78,6 +79,16 @@ Spot prices per hour in ap-south-1 on 25 Dec 2026. Check with `--dry-run`.
 | `c8g.large` | 2 CPUs, 4 GB | $0.03 | trying things out |
 | `c8g.4xlarge` | 16 CPUs, 32 GB | $0.18 | test suites, several agents |
 | `c6g.4xlarge` | 16 CPUs, 32 GB | $0.15 | timings on an older, slower Graviton core |
+| `c6a.large` | 2 CPUs, 4 GB | $0.02 | trying things out on amd64 |
+| `c6a.4xlarge` | 16 CPUs, 32 GB | $0.17 | amd64 test suites and builds |
+| `c7i.4xlarge` | 16 CPUs, 32 GB | $0.29 | amd64 when it must be Intel |
 
-All are arm64. Use an Intel or AMD type
-(`c7i.4xlarge`) only when something needs x86.
+The `c8g` and `c6g` types are arm64 (Graviton); `c6a` (AMD) and `c7i` (Intel)
+are amd64. `--arch arm64` picks `c8g.4xlarge` and `--arch amd64` picks
+`c6a.4xlarge`. Default to arm64, where each CPU is a full core; on these amd64
+types two CPUs share one. Use amd64 for x86-only binaries or images, or to match
+an amd64 target. Need both? Run two boxes and split the budget:
+
+    BOX_NAME=arm $box up --budget 2 --arch arm64
+    BOX_NAME=amd $box up --budget 2 --arch amd64
+    BOX_NAME=amd $box run 'go test ./...'
