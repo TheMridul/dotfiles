@@ -47,6 +47,9 @@
           "pinned": []
         },
         {
+          "id": "io.github.themridul.leash"
+        },
+        {
           "id": "io.github.themridul.leymelody"
         },
         {
@@ -92,9 +95,6 @@
         },
         {
           "id": "omarchy.agents"
-        },
-        {
-          "id": "io.github.themridul.leash"
         }
       ]
     },
@@ -110,6 +110,7 @@
     "mridul.tide-round"
   ],
   "dock": {
+    "background": "glassy",
     "pinned": [
       "folio",
       "foot",

@@ -1,4 +1,4 @@
-{ "workbench.colorTheme": "Ship at Sea",
+{ "workbench.colorTheme": "Omarchy",
 "update.mode": "none",
 "chat.instructionsFilesLocations": {
     ".github/instructions": true,
@@ -29,7 +29,6 @@
 "git.autofetch": true,
 "workbench.browser.showInTitleBar": false,
 "chat.titleBar.openInAgentsWindow.enabled": false,
-"window.density.layout": "compact",
 "workbench.productIconTheme": "viraUIIcons",
 "viraTheme.accent": "",
 "claudeCode.preferredLocation": "panel",
@@ -39,7 +38,7 @@
 "redhat.telemetry.enabled": false,
 "workbench.editor.empty.hint": "hidden",
 "workbench.layoutControl.enabled": false,
-"C_Cpp.default.cStandard" :"gnu17",
+"C_Cpp.default.cStandard": "gnu17",
 "C_Cpp.default.compilerPath": "/usr/bin/gcc",
 "makefile.configureOnOpen": true,
 "editor.textMateWebAssembly": true,
@@ -50,6 +49,8 @@
     "plaintext": false,
     "markdown": false,
     "scminput": false
+},
+"window.commandCenter": false,
+"window.density.layout": "compact",
+"go.toolsManagement.autoUpdate": true
 }
-}
-
