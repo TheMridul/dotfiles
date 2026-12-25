@@ -53,7 +53,6 @@ hl.unbind("SUPER + SHIFT + ALT + E")
 hl.unbind("SUPER + SHIFT + E")
 o.bind("SUPER + SHIFT + E", "Email (Gmail)", { webapp = "https://mail.google.com", focus = true })
 
-o.bind("SUPER + SHIFT + V", "Fleet (VPS manager)", os.getenv("HOME") .. "/.local/bin/fleet")
 o.bind("SUPER + SHIFT + ALT + RETURN", "Browser (private)", { omarchy = "browser --private" })
 o.bind("SUPER + SHIFT + Z", "Zen Browser", { launch = "zen-browser", focus = "^(zen)$" })
 

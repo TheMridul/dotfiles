@@ -35,12 +35,6 @@ hl.env("LIBVA_DRIVER_NAME", "iHD")
 hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 
--- Fleet's SSH terminals remain opaque inside its Chromium webapp.
-local FLEET = { class = "^chrome-.*$", title = "^Fleet$" }
-o.window(FLEET, { tag = "-chromium-based-browser" })
-o.window(FLEET, { tag = "-default-opacity" })
-o.window(FLEET, { opacity = "1.0 1.0" })
-
 -- Brave (class brave-origin) is not matched by Omarchy's browser regex, so it fell
 -- through to the 0.985/0.96 default opacity. Keep it fully opaque.
 local BRAVE = { class = "^brave-origin$" }
