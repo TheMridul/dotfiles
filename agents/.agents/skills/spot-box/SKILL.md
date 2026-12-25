@@ -77,7 +77,7 @@ Spot prices per hour in ap-south-1 on 25 Dec 2026. Check with `--dry-run`.
 |---|---|---|---|
 | `c8g.large` | 2 CPUs, 4 GB | $0.03 | trying things out |
 | `c8g.4xlarge` | 16 CPUs, 32 GB | $0.18 | test suites, several agents |
-| `c6g.4xlarge` | 16 CPUs, 32 GB | $0.15 | timings close to `t4g` servers (same CPU core) |
+| `c6g.4xlarge` | 16 CPUs, 32 GB | $0.15 | timings on an older, slower Graviton core |
 
-All are arm64, like the production servers. Use an Intel or AMD type
+All are arm64. Use an Intel or AMD type
 (`c7i.4xlarge`) only when something needs x86.
