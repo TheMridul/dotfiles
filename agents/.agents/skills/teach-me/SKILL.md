@@ -1,6 +1,6 @@
 ---
 name: teach-me
-description: "Teach a CS or math lecture from a PDF in Mridul's coursework. Read the relevant pages, explain the reasoning in depth, work an example, and check understanding."
+description: "Teach a CS or math lecture from a PDF in Mridul's coursework. Read the relevant pages, explain the reasoning in depth, work an example, and check understanding. Also covers turning any lesson, with or without a PDF, into narrated videos."
 ---
 
 # Teach from slides
@@ -48,3 +48,9 @@ For Astra, finish a requested full lesson before ending at a check question. For
 ## Interactive output in T3 Code
 
 When an interactive visual would help, follow [T3 interactive output](t3-interactive.md). Preserve the lesson or plan scope and the learner checkpoints; use prose when controls add no value.
+
+## Lessons as videos
+
+When Mridul asks for a video or animation of a lesson, use the [lesson-video](../lesson-video/SKILL.md) skill to build it. Offer one, in a line, when the idea is mostly motion or structure, such as a request moving through a system, but don't build it unasked.
+
+The teaching rules above still hold in a video: one concept at a time, a real example worked through, and a check question at the end. Ask that question in chat too and wait for the answer. For a lesson with no deck, such as a programming course, skip the deck and page-citation steps and check every claim by running the code instead.

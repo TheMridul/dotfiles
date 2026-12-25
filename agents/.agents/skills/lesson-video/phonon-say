@@ -1,0 +1,41 @@
+#!/usr/bin/env -S uv run -q --no-project --script
+# /// script
+# requires-python = ">=3.12,<3.14"
+# dependencies = ["ptts==0.8.5", "numpy"]
+# ///
+"""Read stdin with Phonon and write raw 24 kHz mono s16 to stdout, on the CPU.
+
+    PHONON_MODEL    31m-en (default), 40m-en or 40m-hi
+    PHONON_VOICE    a voice from the Phonon catalogue, Zoey by default
+    PHONON_THREADS  4 by default
+
+31m-en (65 MB, Apache 2.0) downloads on first use. The 40m models are gated and
+non-commercial (CC BY-NC 4.0): accept the terms on Hugging Face, then put each
+model's config.json, model.q8.gguf and tokenizer files in
+~/.local/share/phonon/<model>/. Package, model and voices are pinned so the
+narrator stays the same between lessons.
+"""
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+import ptts
+
+VOICES = "hf://gradium/phonon-voices@6eb682034a8b7ddf8b0cc14664975b93f1bcb403"
+name = os.environ.get("PHONON_MODEL", "31m-en")
+if name == "31m-en":
+    model = "hf://gradium/phonon-31m-en@a924866d9e6e2ad91fc3c797d3ef28587f021026"
+else:
+    model = Path.home() / ".local/share/phonon" / name
+    if not (model / "model.q8.gguf").exists():
+        sys.exit(f"{model} is missing. See the top of {__file__} for how to get it.")
+
+text = sys.stdin.read().strip()
+if not text:
+    sys.exit(0)
+ptts.set_num_threads(int(os.environ.get("PHONON_THREADS", "4")))
+tts = ptts.TTS(str(model), lang=name[-2:], device="cpu", quant="q8", voice_catalog=VOICES)
+assert tts.sample_rate == 24000, tts.sample_rate
+audio = tts.synth(text, voice=os.environ.get("PHONON_VOICE", "Zoey"))
+sys.stdout.buffer.write((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
