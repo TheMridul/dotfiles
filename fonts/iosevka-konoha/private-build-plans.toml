@@ -6,9 +6,7 @@ family = "Iosevka Konoha"
 spacing = "term"
 serifs = "sans"
 exportGlyphNames = false
-
-[buildPlans.IosevkaKonoha.ligations]
-inherits = "clike"
+noLigation = true
 
 # Digits and symbols: same shape upright and italic.
 [buildPlans.IosevkaKonoha.variants.design]
