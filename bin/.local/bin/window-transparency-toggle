@@ -1,0 +1,31 @@
+#!/bin/bash
+# Toggle transparency on the focused window, or on the window address in $1.
+# foot draws its own see-through background, which Hyprland's opaque prop cannot
+# undo, so set foot's alpha through its terminal. Other windows use Omarchy's toggle.
+set -euo pipefail
+
+if [[ -n ${1:-} ]]; then
+  win=$(hyprctl clients -j | jq -c --arg a "$1" '.[] | select(.address == $a)')
+else
+  win=$(hyprctl activewindow -j)
+fi
+class=$(jq -r '.class // empty' <<<"$win")
+[[ $class == foot ]] || exec omarchy-hyprland-window-transparency-toggle
+
+pid=$(jq -r .pid <<<"$win")
+window="address:$(jq -r .address <<<"$win")"
+
+# The opaque prop does nothing visible to foot; it records which state we set.
+if [[ $(hyprctl getprop "$window" opaque) == true ]]; then
+  opaque=false
+  percent=$(awk -F= '/^[[:space:]]*alpha[[:space:]]*=/ { a = $2 } END { printf "%d", (a == "" ? 1 : a) * 100 + 0.5 }' ~/.config/foot/foot.ini)
+else
+  opaque=true
+  percent=100
+fi
+
+background=$(omarchy-theme-color --file ~/.local/state/omarchy/current/theme/colors.toml background)
+for tty in $(awk '$1 == "tty-index:" { print $2 }' /proc/"$pid"/fdinfo/* 2>/dev/null | sort -u); do
+  printf '\033]11;[%d]%s\007' "$percent" "$background" >"/dev/pts/$tty"
+done
+hyprctl dispatch "hl.dsp.window.set_prop({ window = \"$window\", prop = \"opaque\", value = \"$opaque\" })" >/dev/null

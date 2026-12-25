@@ -109,3 +109,6 @@ o.bind("mouse:275", "Previous workspace (mouse side button)", os.getenv("HOME") 
 for _, button in ipairs({ "mouse:276", "mouse:275" }) do
   o.bind(button, "Swallow side button release", function() end, { release = true })
 end
+
+-- Omarchy's toggle cannot make foot solid, since foot draws its own transparency.
+o.rebind("SUPER + BACKSPACE", "Toggle transparency on a window", os.getenv("HOME") .. "/.local/bin/window-transparency-toggle")
