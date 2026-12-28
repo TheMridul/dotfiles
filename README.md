@@ -15,7 +15,7 @@ Each top-level directory is one stow package and mirrors `$HOME`.
 | Package | What it holds |
 | --- | --- |
 | `atuin` | Shell history settings, with the same secret filter as fish |
-| `bin` | Personal scripts in `~/.local/bin`: `bar-profile`, `read-aloud` (with `kokoro-say`), `aws-session`, `remote-run`, `monitor-scale`, `workspace-cycle`, `window-transparency-toggle`, `cursor-shake`, `gpu-eject-watch`, `webcam-tune`, `gmail-mailto` |
+| `bin` | Personal scripts in `~/.local/bin`: `bar-profile`, `read-aloud`, `aws-session`, `remote-run`, `monitor-scale`, `workspace-cycle`, `window-transparency-toggle`, `cursor-shake`, `gpu-eject-watch`, `webcam-tune`, `gmail-mailto` |
 | `btop` | btop settings |
 | `cargo` | Cargo config under `~/.local/share/cargo` |
 | `desktop` | Session glue: default apps, browser flags, user dirs, GTK bookmarks, screenshot dir, and launcher entries that hide or override stock ones |
@@ -99,20 +99,9 @@ KDE. Hyprland has no such option, so it polls the cursor over IPC. Tune it with
 `CURSOR_SHAKE_SIZE` (default 72) and `CURSOR_SHAKE_SENSITIVITY` (default 3.0,
 lower triggers sooner) in a `systemctl --user edit cursor-shake` drop-in.
 
-`read-aloud` (`Super+Alt+R`) speaks the primary selection with Kokoro-82M. The
-models are too large to track, so fetch them once:
-
-```fish
-mkdir -p ~/.local/share/kokoro; cd ~/.local/share/kokoro
-python3 -m venv venv
-venv/bin/pip install --ignore-requires-python kokoro-onnx
-set K https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
-curl -fsSLO $K/kokoro-v1.0.onnx -O $K/voices-v1.0.bin
-```
-
-Use the fp32 model; the int8 one is about 4.6x slower on CPU. piper
-(`yay -S piper-tts-bin`, voice `en_US-lessac-high` in
-`~/.local/share/piper-voices`) is the fallback.
+`read-aloud` (`Super+Alt+R`) speaks the primary selection as Zoey, a Phonon 31M
+voice, through the lesson-video skill's `phonon-say`. That needs only `uv`; the
+model (65 MB) downloads on first use. `PHONON_VOICE` picks another voice.
 
 The Slay 50 mouse tool (`leash`) and the Deadbeat and LeyMelody bar widgets
 come from their own repos and are not tracked here.

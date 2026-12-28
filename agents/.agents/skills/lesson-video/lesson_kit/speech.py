@@ -17,7 +17,6 @@ ENGINES = {
     "phonon": (PHONON, "PHONON_VOICE", {"PHONON_MODEL": "31m-en"}),
     "phonon40": (PHONON, "PHONON_VOICE", {"PHONON_MODEL": "40m-en"}),
     "phonon-hi": (PHONON, "PHONON_VOICE", {"PHONON_MODEL": "40m-hi"}),
-    "kokoro": (Path.home() / ".local/bin/kokoro-say", "KOKORO_VOICE", {}),
 }
 VOICE = os.environ.get("LESSON_VOICE", "phonon:Zoey")
 HINDI_VOICE = os.environ.get("LESSON_HINDI_VOICE", "phonon-hi:Rahul")

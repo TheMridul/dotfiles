@@ -9,6 +9,8 @@
     PHONON_VOICE    a voice from the Phonon catalogue, Zoey by default
     PHONON_THREADS  4 by default
 
+`--stream` writes audio as it is made instead of all at the end, for read-aloud.
+
 31m-en (65 MB, Apache 2.0) downloads on first use. The 40m models are gated and
 non-commercial (CC BY-NC 4.0): accept the terms on Hugging Face, then put each
 model's config.json, model.q8.gguf and tokenizer files in
@@ -37,5 +39,12 @@ if not text:
 ptts.set_num_threads(int(os.environ.get("PHONON_THREADS", "4")))
 tts = ptts.TTS(str(model), lang=name[-2:], device="cpu", quant="q8", voice_catalog=VOICES)
 assert tts.sample_rate == 24000, tts.sample_rate
-audio = tts.synth(text, voice=os.environ.get("PHONON_VOICE", "Zoey"))
-sys.stdout.buffer.write((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
+voice = os.environ.get("PHONON_VOICE", "Zoey")
+chunks = tts.stream(text, voice=voice) if "--stream" in sys.argv[1:] else [tts.synth(text, voice=voice)]
+try:
+    for audio in chunks:
+        sys.stdout.buffer.write((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
+        sys.stdout.buffer.flush()
+except BrokenPipeError:
+    # The player was stopped. Exit cleanly so read-aloud doesn't report a failure.
+    os._exit(0)

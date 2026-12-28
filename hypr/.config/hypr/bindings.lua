@@ -56,7 +56,7 @@ o.bind("SUPER + SHIFT + E", "Email (Gmail)", { webapp = "https://mail.google.com
 o.bind("SUPER + SHIFT + ALT + RETURN", "Browser (private)", { omarchy = "browser --private" })
 o.bind("SUPER + SHIFT + Z", "Zen Browser", { launch = "zen-browser", focus = "^(zen)$" })
 
--- Read the selection aloud (Kokoro, piper as fallback). Reads PRIMARY via wl-paste rather than
+-- Read the selection aloud (Zoey, from Phonon). Reads PRIMARY via wl-paste rather than
 -- faking Ctrl+C, so it works in native Wayland windows. Press again to stop.
 o.bind("SUPER + ALT + R", "Read aloud", os.getenv("HOME") .. "/.local/bin/read-aloud")
 

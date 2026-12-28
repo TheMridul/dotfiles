@@ -80,7 +80,7 @@ After changing `checks.py`, run `uv run ~/.agents/skills/lesson-video/test_check
 
 ## Voice
 
-The narrator is Zoey from Phonon 31M, which Mridul chose, run on the CPU by [phonon-say](phonon-say) with every version pinned. `LESSON_VOICE` picks another as `engine:voice`, for example `kokoro:af_heart`. Keep one voice for a whole course. `phonon40:Zoey` is the larger, non-commercial model. It tested no better on lesson text, so it is not the default. To add an engine, add a command to `ENGINES` in `speech.py` that reads text on stdin and writes raw 24 kHz mono 16-bit audio to stdout. Clips and word timings are cached in `~/.cache/lesson-video/voice`, so only edited lines are voiced again.
+The narrator is Zoey from Phonon 31M, which Mridul chose, run on the CPU by [phonon-say](phonon-say) with every version pinned. `LESSON_VOICE` picks another as `engine:voice`, for example `phonon:Harper`. Keep one voice for a whole course. `phonon40:Zoey` is the larger, non-commercial model. It tested no better on lesson text, so it is not the default. To add an engine, add a command to `ENGINES` in `speech.py` that reads text on stdin and writes raw 24 kHz mono 16-bit audio to stdout. Clips and word timings are cached in `~/.cache/lesson-video/voice`, so only edited lines are voiced again.
 
 ### Hindi lines
 
