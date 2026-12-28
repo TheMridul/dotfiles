@@ -112,7 +112,7 @@ Present the verdict in this structure:
 Here the reviewers' findings get fixed and re-reviewed until they approve. Before round 1, address outstanding PR comments and run the repo's checks.
 
 - **Sol loop:** one reviewer, GPT Sol on Codex (or the model Mridul names). Up to 3 rounds, 5 for security, auth, permissions, data loss or concurrency.
-- **Council:** two reviewers from two other providers (for example GPT Sol and Gemini), or the models Mridul names. Each gives a score out of 10. "council N" means loop until every reviewer gives N/10.
+- **Council:** two reviewers from two other providers (for example GPT Sol and Gemini), or the models Mridul names. Each gives a score out of 10. "council N" means loop until every reviewer gives N/10. After launching a Gemini reviewer, give Mridul its link to switch it to full access each round; see [T3 execution](../orchestrate/references/t3-code.md#gemini-children).
 
 Each round's brief: review only, no edits, commits, pushes, PR comments or subagents; the repo path, base SHA and diff command; intent; out-of-scope areas; check results. Ask for real bugs, broken callers and mismatches with intent, and for unneeded code, guards or low-value tests to delete. No style unless it hides a bug, and no test requests unless the reviewer names the realistic regression existing checks miss. Reply format: `VERDICT: APPROVE` or `CHANGES`, then one line per finding: `S1 [blocker|should|nit] file:line issue. Fix: ...`.
 

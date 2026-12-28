@@ -23,6 +23,10 @@ Use this route when running inside T3 Code. Outside T3, keep the skill's native 
 | `interactionMode` | `plan` makes a child plan before acting. It is not a read-only boundary. |
 | `runtimeMode` | Omit unless Mridul asks for a supervised child. Narrow modes pause for approval; they are not read-only. |
 
+### Gemini children
+
+Gemini (Antigravity, or a Gemini model on OpenCode) has no auto-approval classifier, so it stalls on approvals unless it runs in full access. T3 refuses a child mode broader than the parent's (`runtime_mode_escalation_denied`), so pass `full-access` only when the parent already runs in it. Otherwise launch the Gemini child normally, then right away tell Mridul its link and that it needs switching to full access; Mridul switches it after it starts. Don't wait on that before launching other children, and never change the parent's or child's mode yourself.
+
 ## Running children
 
 - Give each child a self-contained brief: intent, scope, source instruction paths, evidence, checks and the done condition. Children do the work themselves unless the brief allows delegation.
