@@ -78,8 +78,9 @@ def known():
 
 
 def size_of(path):
-    out = run("du", "-skx", path)
-    return int(out.split()[0]) * 1024 if out else 0
+    """Return (bytes, whether some folders could not be read and so are missing)."""
+    done = subprocess.run(["du", "-skx", path], capture_output=True, text=True)
+    return (int(done.stdout.split()[0]) * 1024 if done.stdout else 0), "ermission denied" in done.stderr
 
 
 def processes():
@@ -177,13 +178,15 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         sizes = list(pool.map(lambda r: size_of(r[1]), rows))
     print("SIZE\tKIND\tIN_USE\tCACHE\tPATH\tCLEANUP\tNOTE")
-    for size, (name, path, kind, command, names) in sorted(zip(sizes, rows), key=lambda r: -r[0]):
+    for (size, partial), (name, path, kind, command, names) in sorted(zip(sizes, rows), key=lambda r: -r[0][0]):
         if size < limit:
             continue
         note = podman_note(path) if name == "podman" else ""
         if kind == "unknown":
             days = newest(path)
             note = "" if days is None else f"last write {days:.0f}d ago"
+        if partial:
+            note = "; ".join(filter(None, [note, "real size is higher, some folders are unreadable"]))
         used = "yes" if in_use(path, names, table, held) else "no" if table else "?"
         print(f"{size / 2**30:.1f}G\t{kind}\t{used}\t{name}\t{path.replace(HOME, '~', 1)}\t{command}\t{note}")
     if shutil.which("docker"):
